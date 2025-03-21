@@ -8,15 +8,39 @@ A Boilerplate Kft. egy kis költségvetésű, webalkalmazás-fejlesztéssel és 
 - Szidor Patrik
 - Törőcsik Ádám
 
-A szkriptek és konfigurációs fájlok elérhetőek [itt](..).
+# Kivitelezés
 
-## MikroTik Cloud Hosted Router
+A kivitelezéshez VMWare Workstation-t használtunk.
+
+A használt szkriptek és konfigurációs fájlok elérhetőek [itt](..).
+
+## Virtuális hálózatok
+
+### VMWare virtuális interfészek
+
+| Név    | Típus     | Külső kapcsolat | Gazda kapcsolat | DHCP | Hálózat         |
+| ------ | --------- | --------------- | --------------- | ---- | --------------- |
+| vmnet1 | host-only |                 |                 | nem  | 192.168.11.0/24 |
+| vnmet8 | NAT       | NAT             | vnmet8          | igen | 10.0.0.0/24     |
+
+[VMWare Workstation útmutató](Virtuális-Hálózatok)
+
+## Virtuális gépek
+
+### MikroTik Cloud Hosted Router
+
 - [Specifikáció](MikroTik-CHR)
 - [Telepítés](MikroTik-CHR-Telepítése)
 - Tesztelés (TODO)
 
-## Ubuntu Szerver
+### Ubuntu szerver
+
 - [Specifikáció](Ubuntu-Szerver)
 
-## Ubuntu és Windows Kliensek
-WIP
+### Ubuntu kliens
+
+TODO
+
+### Windows kliens
+
+TODO
