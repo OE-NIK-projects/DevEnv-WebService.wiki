@@ -73,7 +73,7 @@ RouterOS verzió: 7.18
 18. Indítsuk el a virtuális gépet!<br><br>
 [[/img/mikrotik/installation/2/18.png]]<br><br>
 
-## 3. Szükséges változókat beállítása a [values.ps1](../blob/main/config/scripts/router/values.ps1) fájlban
+## 3. Szükséges változókat beállítása a [values.ps1](../blob/main/scripts/router/values.ps1) fájlban
 
 **Példa konfiguráció**
 
@@ -87,20 +87,20 @@ $RouterExternalAddress = '10.0.0.128'
 
 > Alap esetben a MikroTik router DHCP segítségével próbál címet választani a WAN interfészen.
 
-## 4. A [setup.ps1](../blob/main/config/scripts/router/setup.ps1) szkript futtatása
+## 4. A [setup.ps1](../blob/main/scripts/router/setup.ps1) szkript futtatása
 
 > Az útvonalak a repo gyökeréhez képest vannak meghatározva.
 
 ### Szkript instrukciók kiíratása
 
 ```sh
-config/scripts/router/setup.ps1 Help
+scripts/router/setup.ps1 Help
 ```
 
 ### Szkript futtatása
 
 ```sh
-config/scripts/router/setup.ps1 Full
+scripts/router/setup.ps1 Full
 ```
 
 [[/img/mikrotik/installation/4/full.png]]

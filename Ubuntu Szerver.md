@@ -60,4 +60,4 @@ Ubuntu Server verzió: 24.04.2 LTS
 - [Nginx konfiguráció] (WIP)
 - [Webapp konfiguráció] (WIP)
 - [Elérési/Bejelentkezési adatok] (Part of Deploy-Gitlab.ps1)
-- [Docker compose](../blob/main/config/scripts/server/docker-compose.yml)
+- [Docker compose](../blob/main/scripts/server/docker-compose.yml)
