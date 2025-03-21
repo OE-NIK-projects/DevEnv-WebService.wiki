@@ -1,5 +1,3 @@
-# Ubuntu Server
-
 Ubuntu Server verzió: 24.04.2 LTS
 
 ## Alap felhasználó

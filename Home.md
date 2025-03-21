@@ -11,12 +11,12 @@ A Boilerplate Kft. egy kis költségvetésű, webalkalmazás-fejlesztéssel és 
 A szkriptek és konfigurációs fájlok elérhetőek [itt](..).
 
 ## MikroTik Cloud Hosted Router
-- [Specifikáció](MikroTik)
-- [Telepítés](MikroTik-Installation)
+- [Specifikáció](MikroTik-CHR)
+- [Telepítés](MikroTik-CHR-Telepítése)
 - Tesztelés (TODO)
 
 ## Ubuntu Szerver
-- [Specifikáció](Ubuntu-Server)
+- [Specifikáció](Ubuntu-Szerver)
 
 ## Ubuntu és Windows Kliensek
 WIP

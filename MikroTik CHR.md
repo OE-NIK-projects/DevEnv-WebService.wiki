@@ -1,5 +1,3 @@
-# MikroTik Router
-
 RouterOS verzió: 7.18
 
 ## Alap felhasználó

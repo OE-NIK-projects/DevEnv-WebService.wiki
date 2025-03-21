@@ -1,4 +1,4 @@
-# MikroTik Router Telepítése
+RouterOS verzió: 7.18
 
 ## Előkövetelmények
 
