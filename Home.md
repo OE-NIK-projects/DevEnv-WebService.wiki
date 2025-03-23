@@ -20,7 +20,7 @@ A használt szkriptek és konfigurációs fájlok elérhetőek [itt](..).
 
 | Név    | Típus     | Külső kapcsolat | Gazda kapcsolat | DHCP | Hálózat         |
 | ------ | --------- | --------------- | --------------- | ---- | --------------- |
-| vmnet1 | host-only |                 |                 | nem  | 192.168.11.0/24 |
+| vmnet1 | host-only |                 | vmnet1          | nem  | 192.168.10.0/23 |
 | vnmet8 | NAT       | NAT             | vnmet8          | igen | 10.0.0.0/24     |
 
 [VMWare Workstation útmutató](Virtuális-Hálózatok)
