@@ -9,7 +9,7 @@
 
 1. Töltsük le a legfrissebb Ubuntu Server 24.04.2 LTS `.iso` fájlt az [Ubuntu weboldaláról](https://ubuntu.com/download/server)
 
-   ![01](img/2/01.jpg]]
+   [[/img/ubuntu-server/installation/1-2/01.jpg]]
 
 2. **Új Virtuális Gép Indítása**
 
