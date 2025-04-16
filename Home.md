@@ -31,7 +31,7 @@ A használt szkriptek és konfigurációs fájlok elérhetőek [itt](..).
 
 - [Specifikáció](MikroTik-CHR)
 - [Telepítés](MikroTik-CHR-Telepítése)
-- Tesztelés (TODO)
+- [Tesztelés](MikroTik-CHR-Tesztelése)
 
 ### Ubuntu szerver
 
