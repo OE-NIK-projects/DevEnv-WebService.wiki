@@ -1,15 +1,17 @@
-RouterOS verzió: 7.18
-
 ## Előkövetelmények
 
 - [OpenSSH](https://www.openssh.com/)
 - [PowerShell 7+](https://github.com/PowerShell/PowerShell/)
+- VMWare Workstation
 
 ## 1. MikroTik CHR telepítése VMWare-be
 
+> [!TIP]
 > Hivatalos segédlet: https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR
 
-1. Töltsük le a legfrissebb 7.18-as Cloud Hosted Router **vmdk** lemezképet a [MikroTik weboldaláról](https://mikrotik.com/download) majd tömörítsük ki a zip archívumból a `.vmdk` fájlt egy tetszőleges helyre!<br><br>
+<details><summary>Telepítés lépései</summary>
+
+1. Töltsük le a legfrissebb **7.18**-as Cloud Hosted Router **vmdk** lemezképet a [MikroTik weboldaláról](https://mikrotik.com/download) majd tömörítsük ki a zip archívumból a `.vmdk` fájlt egy tetszőleges helyre!<br><br>
 [[/img/mikrotik/installation/01.png]]<br><br>
 
 2. Hozzunk létre egy új virtuális gépet a VMWare-be! Ezt megtehetjük a `File`>`New Virtual Machine...` menüponttal.<br><br>
@@ -61,6 +63,8 @@ RouterOS verzió: 7.18
 18. Indítsuk el a virtuális gépet!<br><br>
 [[/img/mikrotik/installation/18.png]]<br><br>
 
+</details>
+
 ## 2. Szükséges változókat beállítása a [values.ps1](../blob/main/scripts/router/values.ps1) fájlban
 
 **Példa konfiguráció**
@@ -73,30 +77,71 @@ $RouterPassword = 'lalilulelo'
 $RouterExternalAddress = '10.0.0.128'
 ```
 
-> Alap esetben a MikroTik router DHCP segítségével próbál címet választani a WAN interfészen.
+> [!NOTE]
+> Alap esetben a MikroTik router DHCP segítségével próbál címet választani a WAN interfészen. Ha megfelelően vannak beállítva a virtuális hálózatok az első kiosztott cím a `10.0.0.128` lesz.
 
 ## 3. A [setup.ps1](../blob/main/scripts/router/setup.ps1) szkript futtatása
 
-> Az útvonalak a repo gyökeréhez képest vannak meghatározva.
-
 ### Szkript instrukciók kiíratása
 
-```sh
-scripts/router/setup.ps1 Help
+```
+./scripts/router/setup.ps1 help
 ```
 
 ### Szkript futtatása
 
-```sh
-scripts/router/setup.ps1 Full
+```
+./scripts/router/setup.ps1 full
 ```
 
-[[/img/mikrotik/installation/full.png]]
+> [!NOTE]
+> Az útvonalak a repo gyökeréhez képest vannak meghatározva.
 
-## 4. MikroTik CHR license aktiválása (opcionális, de ajánlott)
+<details><summary>Példa kimenet</summary>
 
-MikroTik CHR eszközöknél lehetőség van 60 napos próbalecenszek igénylésre. Ehhez egy MikroTik fiók szükséges!
+> sh-5.2$ ./scripts/router/setup.ps1 full\
+> ${ \color{yellow} Running \space copy-pubkey.ps1 }$\
+> Public key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKrqY8Ziuup5xgXUYU4qqdwO3sd+wuHRcxMZPzTDffzl user@example"\
+> Connecting to 10.0.0.128:22\
+> The authenticity of host '10.0.0.128 (10.0.0.128)' can't be established.\
+> RSA key fingerprint is SHA256:LSAkNQfdjzVbRS40MsY5KDLaKbbtJPDO+UYWWIhfpW0.\
+> This key is not known by any other names.\
+> Are you sure you want to continue connecting (yes/no/[fingerprint])? yes\
+> Warning: Permanently added '10.0.0.128' (RSA) to the list of known hosts.\
+> Successfully added public key\
+> ${ \color{yellow} Running \space set-password.ps1 }$\
+> Connecting to 10.0.0.128:22\
+> Successfully set admin password\
+> ${ \color{yellow} Running \space copy-scripts.ps1 }$\
+> Connecting to 10.0.0.128:22\
+> sftp> put /repo/config/router/*.rsc\
+> sftp> bye\
+> Successfully upload RouterOS scripts\
+> ${ \color{yellow} Running \space set-config.ps1 }$\
+> Connecting to 10.0.0.128:22\
+> Configuration backup saved\
+> Loading basic.rsc\
+> Script file loaded and executed successfully\
+> Loading dns.rsc\
+> Script file loaded and executed successfully\
+> Loading firewall.rsc\
+> Script file loaded and executed successfully\
+> Loading wg.rsc\
+> Script file loaded and executed successfully\
+> Successfully run scripts
 
-> A router sebessége limitálva van license nélkül.
+</details>
 
-További információért keresse fel a [MikroTik dokumentációt](https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR#CloudHostedRouter,CHR-Freelicenses).
+> [!CAUTION]
+> A tűzfal szabályoknak köszönhetően a szkript sikeres futtatása után a router már csak a WireGuard VPN-en keresztül lesz kívülről elérhető!
+>
+> A szkript többszöri futtatása a VPN-en keresztül ugyan lehetséges, de nem ajánlott!
+
+## 4. MikroTik CHR licenc aktiválása (opcionális, de ajánlott)
+
+MikroTik CHR eszközöknél lehetőség van 60 napos megújítható próbalecenszek igénylésre. Ehhez egy MikroTik fiók szükséges!
+
+> [!WARNING]
+> A router sebessége limitálva van licenc nélkül!
+
+További információért tekintse meg a [MikroTik dokumentációt](https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR#CloudHostedRouter,CHR-Freelicenses).
