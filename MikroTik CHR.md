@@ -16,6 +16,9 @@ RouterOS verzió: 7.18
 
 ## Szolgáltatások
 
+A router elérhető SSH vagy a webes kezelőfelülete használatával WreGuard VPN-en keresztül.
+A belső hálózat számára a router biztosít DHCP és DNS szolgáltatásokat.
+
 | Név                          | Port | Protokoll | Engedélyezett hálózatok        |
 | ---------------------------- | ---- | --------- | ------------------------------ |
 | SSH                          | 22   | TCP       | 172.16.0.0/24                  |
@@ -26,17 +29,21 @@ RouterOS verzió: 7.18
 
 ## DNS
 
-Szerver: 8.8.8.8
+A router DNS szervere a Google `8.8.8.8` DNS szerverét használja és statikus bejegyzésekkel is rendelkezik.
 
 ### Statikus
 
-| Név                   | Típus | Cél            |
-| --------------------- | ----- | -------------- |
-| boilerplate.hu        | A     | 192.168.11.11  |
-| gitlab.boilerplate.hu | CNAME | boilerplate.hu |
-| www.boilerplate.hu    | CNAME | boilerplate.hu |
+| Név               | Típus | Cél           |
+| ----------------- | ----- | ------------- |
+| router.lan        | A     | 192.168.11.1  |
+| server.lan        | A     | 192.168.11.11 |
+| gitlab.server.lan | CNAME | server.lan    |
+| www.server.lan    | CNAME | server.lan    |
 
 ## DHCP
+
+A DHCP szolgáltatás a 192.168.11.249-től a 192.168.11.200-ig oszt címeket a belső hálózatban.\
+A 192.168.11.11-es cím le van foglalva a szerver számára.
 
 | Interfész | Hálózat         | Tartomány                     | Átjáró       | DNS szerver  |
 | --------- | --------------- | ----------------------------- | ------------ | ------------ |
@@ -49,6 +56,8 @@ Szerver: 8.8.8.8
 | 192.168.11.11 | 00:0C:29:74:F0:BA | Ubuntu szerver |
 
 ## Tűzfal
+
+A router cím fordítást végez a belszó hálózat és a WireGuard hálózat számára az internet felé, e mellett a 443-as portját továbbítja a szerver számára.
 
 ### NAT
 
@@ -63,7 +72,9 @@ Szerver: 8.8.8.8
 | ----------- | ------------- | -------- |
 | 443         | 192.168.11.11 | 443      |
 
-## Szkriptek
+## RouterOS Szkriptek
+
+Az alábbi szkripteknek a futtatásával lehet felkonfigurálni a routert.
 
 - [Alap beállítások](../blob/main/config/router/basic.rsc)
 - [DNS szerver](../blob/main/config/router/dns.rsc)
