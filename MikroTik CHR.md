@@ -16,7 +16,7 @@ RouterOS verzió: 7.18
 
 ## Szolgáltatások
 
-A router elérhető SSH vagy a webes kezelőfelülete használatával WreGuard VPN-en keresztül.
+A router elérhető SSH vagy a webes kezelőfelülete használatával WireGuard VPN-en keresztül.
 A belső hálózat számára a router biztosít DHCP és DNS szolgáltatásokat.
 
 | Név                          | Port | Protokoll | Engedélyezett hálózatok        |
@@ -38,7 +38,7 @@ A router DNS szervere a Google `8.8.8.8` DNS szerverét használja és statikus 
 | router.lan        | A     | 192.168.11.1  |
 | server.lan        | A     | 192.168.11.11 |
 | gitlab.server.lan | CNAME | server.lan    |
-| www.server.lan    | CNAME | server.lan    |
+| web.server.lan    | CNAME | server.lan    |
 
 ## DHCP
 
@@ -74,7 +74,7 @@ A router cím fordítást végez a belszó hálózat és a WireGuard hálózat s
 
 ## RouterOS Szkriptek
 
-Az alábbi szkripteknek a futtatásával lehet felkonfigurálni a routert.
+Az alábbi szkripteknek a futtatásával lehet a routert konfigurálni. A PowerShell telepítő szkriptek is ezeket használják.
 
 - [Alap beállítások](../blob/main/config/router/basic.rsc)
 - [DNS szerver](../blob/main/config/router/dns.rsc)
