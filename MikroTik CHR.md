@@ -33,12 +33,11 @@ A router DNS szervere a Google `8.8.8.8` DNS szerverét használja és statikus 
 
 ### Statikus
 
-| Név               | Típus | Cél           |
-| ----------------- | ----- | ------------- |
-| router.lan        | A     | 192.168.11.1  |
-| server.lan        | A     | 192.168.11.11 |
-| gitlab.server.lan | CNAME | server.lan    |
-| web.server.lan    | CNAME | server.lan    |
+| Név                    | Típus | Cél             |
+| ---------------------- | ----- | --------------- |
+| boilerplate.lan        | A     | 192.168.11.11   |
+| gitlab.boilerplate.lan | CNAME | boilerplate.lan |
+| web.boilerplate.lan    | CNAME | boilerplate.lan |
 
 ## DHCP
 
