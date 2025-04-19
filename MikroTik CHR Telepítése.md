@@ -70,11 +70,11 @@
 **Példa konfiguráció**
 
 ```ps1
-# A MikroTik router admin felhasználó jelszava
-$RouterPassword = 'lalilulelo'
-
-# A MikroTik router külső címe
+# A MikroTik forgalomirányító külső címe
 $RouterExternalAddress = '10.0.0.128'
+
+# A MikroTik forgalomirányító admin felhasználójának jelszava
+$RouterPassword = 'lalilulelo'
 ```
 
 > [!NOTE]
