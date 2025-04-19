@@ -9,7 +9,7 @@
 > [!TIP]
 > Hivatalos segédlet: https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR
 
-<details><summary>Telepítés lépései</summary>
+<details><summary><b>Telepítés lépései</b></summary>
 
 1. Töltsük le a legfrissebb **7.18**-as Cloud Hosted Router **vmdk** lemezképet a [MikroTik weboldaláról](https://mikrotik.com/download) majd tömörítsük ki a zip archívumból a `.vmdk` fájlt egy tetszőleges helyre!<br><br>
 [[/img/mikrotik/installation/01.png]]<br><br>
@@ -70,15 +70,15 @@
 **Példa konfiguráció**
 
 ```ps1
-# A MikroTik router admin felhasználó jelszava
-$RouterPassword = 'lalilulelo'
-
-# A MikroTik router külső címe
+# A MikroTik forgalomirányító külső címe
 $RouterExternalAddress = '10.0.0.128'
+
+# A MikroTik forgalomirányító admin felhasználójának jelszava
+$RouterPassword = 'lalilulelo'
 ```
 
 > [!NOTE]
-> Alap esetben a MikroTik router DHCP segítségével próbál címet választani a WAN interfészen. Ha megfelelően vannak beállítva a virtuális hálózatok az első kiosztott cím a `10.0.0.128` lesz.
+> Alap esetben a MikroTik router DHCP segítségével próbál címet választani a WAN interfészen. Ha megfelelően vannak beállítva a virtuális hálózatok az első kiosztott cím a **10.0.0.128** lesz.
 
 ## 3. A [setup.ps1](../blob/main/scripts/router/setup.ps1) szkript futtatása
 
@@ -97,7 +97,7 @@ $RouterExternalAddress = '10.0.0.128'
 > [!NOTE]
 > Az útvonalak a repo gyökeréhez képest vannak meghatározva.
 
-<details><summary>Példa kimenet</summary>
+<details><summary><b>Példa kimenet<b></summary>
 
 > sh-5.2$ ./scripts/router/setup.ps1 full\
 > ${ \color{yellow} Running \space copy-pubkey.ps1 }$\
@@ -132,14 +132,9 @@ $RouterExternalAddress = '10.0.0.128'
 
 </details>
 
-> [!CAUTION]
-> A tűzfal szabályoknak köszönhetően a szkript sikeres futtatása után a router már csak a WireGuard VPN-en keresztül lesz kívülről elérhető!
->
-> A szkript többszöri futtatása a VPN-en keresztül ugyan lehetséges, de nem ajánlott!
-
 ## 4. MikroTik CHR licenc aktiválása (opcionális, de ajánlott)
 
-MikroTik CHR eszközöknél lehetőség van 60 napos megújítható próbalecenszek igénylésre. Ehhez egy MikroTik fiók szükséges!
+MikroTik CHR eszközöknél lehetőség van 60 napos próbalecenszek igénylésre. Ehhez egy MikroTik fiók szükséges!
 
 > [!WARNING]
 > A router sebessége limitálva van licenc nélkül!
