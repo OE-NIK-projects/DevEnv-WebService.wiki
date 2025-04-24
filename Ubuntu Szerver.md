@@ -31,7 +31,7 @@ Ubuntu Server verzió: 24.04.2 LTS
 
 A szolgáltatások a [docker-compose.yml](../blob/main/scripts/server/docker-compose.yml) fájlban vannak összefoglalva
 
-Docker Compose fájl [dokumentáció](./Ubuntu%20Szolgáltatások%20Szkriptjei.md)
+Docker Compose fájl [dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei.md)
 
 | Név    | Image                                                                                                               | Konténer neve | Portok  | Környezeti változók                                  | Függőségek        |
 | ------ | ------------------------------------------------------------------------------------------------------------------- | ------------- | ------- | ---------------------------------------------------- | ----------------- |
@@ -61,4 +61,4 @@ Docker Compose fájl [dokumentáció](./Ubuntu%20Szolgáltatások%20Szkriptjei.m
 ## Szkriptek
 
 - [Szkriptek](../blob/main/scripts/server/gitea-scripts/)
-- [Szkriptek dokumentációja](./Ubuntu%20Szolgáltatások%20Szkriptjei.md)
+- [Szkriptek dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei.md)
