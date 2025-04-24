@@ -1,5 +1,3 @@
-# Ubuntu Server telepítése
-
 ## Előkövetelmények
 
 - [OpenSSH](https://www.openssh.com/)

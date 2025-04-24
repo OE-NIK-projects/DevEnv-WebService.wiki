@@ -1,5 +1,3 @@
-# Ubuntu szolgáltatások telepítési szkriptjeinek dokumentációja
-
 Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy telepítéséhez és konfigurálásához használt PowerShell szkriptek főbb funkcióit.
 
 ## 1. **docker-compose.yml**
