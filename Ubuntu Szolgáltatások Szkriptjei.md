@@ -1,4 +1,4 @@
-Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy telepítéséhez és konfigurálásához használt PowerShell szkriptek főbb funkcióit.
+Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy telepítéséhez és konfigurálásához használt [PowerShell szkriptek](../blob/main/scripts/server/gitea-scripts/) főbb funkcióit.
 
 ## 1. **docker-compose.yml**
 
