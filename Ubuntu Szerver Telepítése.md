@@ -149,8 +149,8 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
 
 4. **Telepítési Típus Választása**
 
-   > [!TIP]
-   > Amennyiben a [MikroTik CHR](./MikroTik-CHR-Telepítése) telepítése és tesztelése sikeres, illetve az Ubuntu Server megkapta a megfelelő IP-címet (192.168.11.11) hagyjuk **DHCPv4**-en az interfészt és lépjünk tovább a 7. ponthoz.
+> [!TIP]
+> Amennyiben a [MikroTik CHR](./MikroTik-CHR-Telepítése) telepítése és tesztelése sikeres, illetve az Ubuntu Server megkapta a megfelelő IP-címet (192.168.11.11) hagyjuk **DHCPv4**-en az interfészt és lépjünk tovább a 7. ponthoz.
 
    Válasszuk ki a telepítési típust:
 
@@ -159,7 +159,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
    - Az **Additional options** alatt az **Search for third-party drivers** opció opcionális.
    - Kattintsunk a **Done** gombra.
 
-[[/img/ubuntu-server/installation/3/04.jpg]]
+     [[/img/ubuntu-server/installation/3/04.jpg]]
 
 5. **Hálózati Konfiguráció - Interfész Kiválasztása**
 
@@ -213,8 +213,8 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
 
 10. **Tároló Konfiguráció - Alapértelmezett Beállítások**
 
-    > [!TIP]
-    > Amennyiben nem szeretnénk a jövőben törődni az **LVM** kiterjesztésével, vegyük le az `'x'` jelölést a `Set up this disk as an LVM group` gombról és ugorjunk a 13. ponthoz
+> [!TIP]
+> Amennyiben nem szeretnénk a jövőben törődni az **LVM** kiterjesztésével, vegyük le az `'x'` jelölést a `Set up this disk as an LVM group` gombról és ugorjunk a 13. ponthoz
 
     A tároló konfigurációját az alapértelmezett beállításokkal végezzük el:
 
@@ -324,8 +324,8 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
 
 20. **ISO Lecsatlakoztatása**
 
-    > [!NOTE]
-    > VMWare Workstation esetén a leválasztás automatikus, nyomjunk egy Enter-t
+> [!NOTE]
+> VMWare Workstation esetén a leválasztás automatikus, nyomjunk egy Enter-t
 
     A telepítés befejezése után a rendszer megpróbálja lecsatlakoztatni az ISO-t, de hibaüzenet jelenhet meg:
 
