@@ -21,39 +21,44 @@ Ubuntu Server verzió: 24.04.2 LTS
 
 ## Reverse Proxy (Nginx)
 
-| Szolgáltatás | Aldomain                |
-| ------------ | ----------------------- |
-| gitea        | `gitea.boilerplate.lan` |
-| webapp       | `boilerplate.lan`       |
-| webapp       | `www.boilerplate.lan`   |
+| Szolgáltatás | Aldomain              |
+| ------------ | --------------------- |
+| gitea        | `git.boilerplate.lan` |
+| webapp       | `web.boilerplate.lan` |
+| webapp       | `boilerplate.lan`     |
 
 ## Docker konténerek
 
-| Név    | Port    |
-| ------ | ------- |
-| Nginx  | 80, 443 |
-| Webapp | -       |
-| Gitea  | -       |
+A szolgáltatások a [docker-compose.yml](../blob/main/scripts/server/docker-compose.yml) fájlban vannak összefoglalva
+
+Docker Compose fájl [dokumentáció](./Ubuntu%20Szolgáltatások%20Szkriptjei.md)
+
+| Név    | Image                                                                                                               | Konténer neve | Portok  | Környezeti változók                                  | Függőségek        |
+| ------ | ------------------------------------------------------------------------------------------------------------------- | ------------- | ------- | ---------------------------------------------------- | ----------------- |
+| Nginx  | `nginx:latest`                                                                                                      | `nginx`       | 80, 443 | `NGINX_HTTP_PORT`, `NGINX_HTTPS_PORT` `.env` fájlból | `gitea`, `webapp` |
+| Gitea  | `docker.gitea.com/gitea:1.23.7-rootless`                                                                            | `gitea`       | -       | `GITEA__server__DOMAIN` `.env` fájlból               | -                 |
+| Webapp | Egyedi [Dockerfile](../blob/main/config/server/webapp/Dockerfile) ([`./webapp`](../tree/main/config/server/webapp)) | `webapp`      | -       | `PORT`, `DEVMODE`, `.env` fájlból                    | -                 |
 
 ## Docker hálózatok
 
-| Név            | Engedélyezett hálózatok |
-| -------------- | ----------------------- |
-| docker_default | 0.0.0.0/24              |
+| Név           | Típus  | Leírás                                                |
+| ------------- | ------ | ----------------------------------------------------- |
+| gitea-network | Bridge | Összeköti a `nginx`, `gitea` és `webapp` konténereket |
 
 ## Docker kötetek
 
-| Konténer | Elérési útvonal       | Elérési útvonal (Konténer) |
-| -------- | --------------------- | -------------------------- |
-| Nginx    | ~/docker/nginx        | /etc/nginx                 |
-| Webapp   | ~/docker/webapp       | /app                       |
-| Gitea    | ~/docker/gitea/config | /etc/gitea                 |
-| Gitea    | ~/docker/gitea/data   | /var/lib/gitea             |
+| Konténer | Elérési útvonal (Hoszt)   | Elérési útvonal (Konténer) | Leírás                                  |
+| -------- | ------------------------- | -------------------------- | --------------------------------------- |
+| Nginx    | ~/docker/nginx/nginx.conf | /etc/nginx/nginx.conf      | Nginx konfigurációs fájl (csak olvasás) |
+| Nginx    | ~/docker/nginx/certs      | /etc/nginx/certs           | SSL tanúsítványok (csak olvasás)        |
+| Nginx    | ~/docker/nginx/logs       | /var/log/nginx             | Nginx logok                             |
+| Gitea    | ~/docker/gitea/config     | /etc/gitea                 | Gitea konfigurációs fájlok              |
+| Gitea    | ~/docker/gitea/data       | /var/lib/gitea             | Gitea adatfájlok (pl. repók, adatbázis) |
+| Gitea    | /etc/timezone             | /etc/timezone              | Időzóna beállítások (csak olvasás)      |
+| Gitea    | /etc/localtime            | /etc/localtime             | Helyi idő beállítások (csak olvasás)    |
+| WebApp   | ~/docker/webapp           | /app                       | Webalkalmazás fájljai                   |
 
 ## Szkriptek
 
-- [Alap szerver beállítások] (TODO)
-- [Gitea konfiguráció] (../blob/main/scripts/server/gitea-scripts/setup.ps1)
-- [Nginx konfiguráció] (TODO)
-- [Webapp konfiguráció] (TODO)
-- [Docker compose](../blob/main/scripts/server/docker-compose.yml)
+- [Szkriptek](../blob/main/scripts/server/gitea-scripts/)
+- [Szkriptek dokumentációja](./Ubuntu%20Szolgáltatások%20Szkriptjei.md)
