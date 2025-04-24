@@ -61,4 +61,4 @@ Docker Compose fájl [dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei.md)
 ## Szkriptek
 
 - [Szkriptek](../blob/main/scripts/server/gitea-scripts/)
-- [Szkriptek dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei.md)
+- [Szkriptek dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei)
