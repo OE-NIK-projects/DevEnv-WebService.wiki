@@ -37,7 +37,7 @@ A használt szkriptek és konfigurációs fájlok elérhetőek [itt](..).
 
 - [Specifikáció](Ubuntu-Szerver)
 - [Telepítés](Ubuntu-Szerver-Telepítése)
-- [Tesztelés](Ubuntu-Szolgáltatások-Telepítése)
+- [Tesztelés](Ubuntu-Szolgáltatások-Tesztelése)
 
 ### Ubuntu kliens
 
