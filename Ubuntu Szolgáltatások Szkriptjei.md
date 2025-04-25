@@ -1,6 +1,6 @@
 Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy telepítéséhez és konfigurálásához használt [PowerShell szkriptek](../blob/main/scripts/server/gitea-scripts/) főbb funkcióit.
 
-## 1. **docker-compose.yml**
+## 1. **[docker-compose.yml](../blob/main/scripts/server/docker-compose.yml)**
 
 - **Cél**: Docker Compose konfiguráció a Gitea környezet szolgáltatásainak meghatározásához és indításához.
 - **Szolgáltatások**:
@@ -24,7 +24,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
   - `gitea-network`: Bridge típusú hálózat, amely összeköti a szolgáltatásokat.
 - **Használat**: A `start-compose.ps1` szkripttel indítható (`docker compose up -d`).
 
-## 2. **values.ps1**
+## 2. **[values.ps1](../blob/main/scripts/server/gitea-scripts/values.ps1)**
 
 - **Cél**: Konfigurációs változók tárolása, amelyek a szkriptek és a `docker-compose.yml` működését vezérlik.
 - **Tartalom**:
@@ -70,7 +70,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
     - `Repositories`: Repók (pl. `Frontend-Repo`, `Backend-Repo`) inicializálási beállításokkal.
 - **Kapcsolat a `docker-compose.yml`-lel**: Az `EnvVars` biztosítja a konténer nevek, portok és domainek értékeit, amelyeket a `docker-compose.yml` használ.
 
-## 3. **Deploy-Gitea.ps1**
+## 3. **[Deploy-Gitea.ps1](../blob/main/scripts/server/Deploy-Gitea.ps1)**
 
 - **Cél**: Gitea szerver telepítése távoli gépen SSH-n keresztül.
 - **Főbb lépések**:
@@ -81,7 +81,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
   - Gitea indítása a `setup.ps1` szkripttel.
   - Hozzáférési információk kiírása (URL-ek, admin adatok).
 
-## 4. **setup.ps1**
+## 4. **[setup.ps1](../blob/main/scripts/server/gitea-scripts/setup.ps1)**
 
 - **Cél**: A Gitea környezet végső beállítása és indítása a távoli szerveren, a `Deploy-Gitea.ps1` által előkészített fájlokkal.
 - **Főbb lépések**:
@@ -99,7 +99,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
     - Összeköti az előkészítő szkripteket (`create-dotenv.ps1`, `create-nginx-conf.ps1`, stb.), biztosítva, hogy minden szükséges fájl és konfiguráció készen álljon a Gitea indításához.
 - **Használat**: A `Deploy-Gitea.ps1` hívja meg a távoli szerveren a `Start-Gitea` függvényben, interaktív SSH kapcsolaton keresztül.
 
-## 5. **write-message.ps1**
+## 5. **[write-message.ps1](../blob/main/scripts/server/gitea-scripts/write-message.ps1)**
 
 - **Cél**: Színes üzenetek kiírása a konzolra logolási és hibakezelési célból.
 - **Funkciók**:
@@ -117,7 +117,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
     - Minden szkriptben egységes logolást biztosít, színes kimenettel a jobb olvashatóság érdekében.
   - **Kapcsolat más szkriptekkel**: Minden szkript használja a logoláshoz és hibajelzéshez.
 
-## 6. **install-certificates.ps1**
+## 6. **[install-certificates.ps1](../blob/main/scripts/server/gitea-scripts/install-certificates.ps1)**
 
 - **Cél**: Tanúsítvány telepítése a távoli gépre az SSL kapcsolatok biztosításához.
 - **Főbb lépések**:
@@ -137,7 +137,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
   - A `values.ps1` biztosítja a tanúsítványok útvonalát (`CERTS_DIR`).
   - A `Deploy-Gitea.ps1` által feltöltött tanúsítványokat használja.
 
-## 7. **create-nginx-conf.ps1**
+## 7. **[create-nginx-conf.ps1](../blob/main/scripts/server/gitea-scripts/create-nginx-conf.ps1)**
 
 - **Cél**: Nginx konfigurációs fájl generálása a Gitea és WebApp számára proxy beállításokkal.
 - **Főbb lépések**:
@@ -167,21 +167,25 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
   - A `values.ps1` biztosítja a domaineket és portokat (`EnvVars`).
   - A `setup.ps1` futtatja a végső konfiguráció részeként.
 
-## 8. **create-dotenv.ps1**
+## 8. **[create-dotenv.ps1](../blob/main/scripts/server/gitea-scripts/create-dotenv.ps1)**
 
 - **Cél**: `.env` fájl generálása a környezeti változók tárolására, amelyeket a `docker-compose.yml` használ.
 - **Főbb lépések**:
+
   - **Könyvtár Ellenőrzése**:
     - Ellenőrzi a kimeneti könyvtár létezését (alapértelmezett: a szkript szülőkönyvtára), ha nem létezik, létrehozza.
   - **Környezeti Változók Generálása**:
+
     - A `values.ps1`-ből származó `EnvVars` hashtable alapján generál egy `.env` fájlt.
     - Példa tartalom:
-      ```
+
+      ```conf
       GITEA_CONTAINER_NAME=gitea
       GITEA__server__DOMAIN=git.boilerplate.lan
       NGINX_CONTAINER_NAME=nginx
       WEBAPP_PORT=80
       ```
+
   - **Fájl Mentése**:
     - A generált tartalmat a kimeneti könyvtárba menti `.env` néven, UTF-8 kódolással.
   - **Logolás és Hibakezelés**:
@@ -191,11 +195,12 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
     - `EnvVars`: A környezeti változókat tartalmazó hashtable (`$EnvVars`).
     - `OutputDir`: Kimeneti könyvtár.
     - `FileName`: Fájlnév (alapértelmezett: `.env`).
+
 - **Kapcsolat más szkriptekkel**:
   - A `values.ps1` biztosítja az `EnvVars` adatokat.
   - A `setup.ps1` futtatja a Docker Compose előkészítéseként.
 
-## 9. **create-dirs.ps1**
+## 9. **[create-dirs.ps1](../blob/main/scripts/server/gitea-scripts/create-dirs.ps1)**
 
 - **Cél**: Gitea könyvtárszerkezet létrehozása a távoli szerveren a Docker kötetek számára.
 - **Főbb lépések**:
@@ -214,7 +219,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
   - A `setup.ps1` futtatja a Gitea környezet előkészítéseként.
   - A `docker-compose.yml` által használt kötetek mappáit készíti elő.
 
-## 10. **start-compose.ps1**
+## 10. **[start-compose.ps1](../blob/main/scripts/server/gitea-scripts/start-compose.ps1)**
 
 - **Cél**: Docker Compose szolgáltatások indítása a `docker-compose.yml` fájl alapján.
 - **Főbb lépések**:
@@ -232,29 +237,34 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
   - A `setup.ps1` futtatja a Gitea környezet indításának részeként.
   - A `docker-compose.yml` fájlt használja a szolgáltatások meghatározásához.
 
-## 11. **create-admin-users.ps1**
+## 11. **[create-admin-users.ps1](../blob/main/scripts/server/gitea-scripts/create-admin-users.ps1)**
 
 - **Cél**: Admin felhasználók létrehozása a Gitea-ban a Docker konténerben.
 - **Főbb lépések**:
+
   - **Várakozás**:
     - Várakozik `$TimeoutInSeconds` másodpercet (alapértelmezett: 5), hogy a Gitea szolgáltatás teljesen elinduljon.
   - **Felhasználók Létrehozása**:
+
     - A `values.ps1`-ből származó `$Admins` tömb alapján iterál (pl. `admin` felhasználó).
     - Minden admin számára futtat egy parancsot:
-      ```
+
+      ```bash
       docker compose exec gitea gitea admin user create --admin --username 'admin' --email 'admin@boilerplate.lan' --password 'admin'
       ```
+
   - **Logolás és Hibakezelés**:
     - A `write-message.ps1` szkripttel logolja a lépéseket (pl. "Created user: admin").
     - Hibák esetén (pl. Gitea nem elérhető) hibaüzenetet ír ki.
   - **Paraméterek**:
     - `Username`, `Email`, `Password`: Admin felhasználó adatai.
     - `DockerComposeService`: Szolgáltatás neve (alapértelmezett: `gitea`).
+
 - **Kapcsolat más szkriptekkel**:
   - A `setup.ps1` futtatja a Gitea indítása után.
   - A `values.ps1` biztosítja az admin adatokat (`$Admins`).
 
-## 12. **create-users.ps1**
+## 12. **[create-users.ps1](../blob/main/scripts/server/gitea-scripts/create-users.ps1)**
 
 - **Cél**: Normál felhasználók létrehozása a Gitea-ban a Gitea API-n keresztül.
 - **Főbb lépések**:
@@ -277,7 +287,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
   - A `values.ps1` biztosítja a felhasználói adatokat (`$Users`) és az API URL-t.
   - A `send-api-request.ps1` kezeli az API kéréseket.
 
-## 13. **create-organization.ps1**
+## 13. **[create-organization.ps1](../blob/main/scripts/server/gitea-scripts/create-organization.ps1)**
 
 - **Cél**: Szervezetek létrehozása a Gitea-ban a Gitea API-n keresztül.
 - **Főbb lépések**:
@@ -298,7 +308,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
   - A `values.ps1` biztosítja a szervezetek adatait (`$Organizations`).
   - A `send-api-request.ps1` kezeli az API kéréseket.
 
-## 14. **create-teams.ps1**
+## 14. **[create-teams.ps1](../blob/main/scripts/server/gitea-scripts/create-teams.ps1)**
 
 - **Cél**: Csapatok létrehozása a Gitea szervezetekben a Gitea API-n keresztül.
 - **Főbb lépések**:
@@ -324,7 +334,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
   - A `values.ps1` biztosítja a csapatok és szervezetek adatait (`$Teams`, `$Organizations`).
   - A `send-api-request.ps1` kezeli az API kéréseket.
 
-## 15. **assign-users-to-teams.ps1**
+## 15. **[assign-users-to-teams.ps1](../blob/main/scripts/server/gitea-scripts/assign-users-to-teams.ps1)**
 
 - **Cél**: Felhasználók hozzárendelése a Gitea csapatokhoz a Gitea API-n keresztül.
 - **Főbb lépések**:
@@ -352,7 +362,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
   - A `values.ps1` biztosítja a hozzárendelési adatokat (`$TeamAssignments`).
   - A `send-api-request.ps1` kezeli az API kéréseket.
 
-## 16. **create-repos.ps1**
+## 16. **[create-repos.ps1](../blob/main/scripts/server/gitea-scripts/create-repos.ps1)**
 
 - **Cél**: Repók létrehozása a Gitea szervezetekben a Gitea API-n keresztül.
 - **Főbb lépések**:
