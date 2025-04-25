@@ -13,7 +13,7 @@
 2. Ha szükséges, adjuk meg a `sudo` számára a megfelelő jelszót.
 
 3. Ha a sor elején a `[Success]` szöveget látjuk a teszt sikeres, viszont ha a `[Error]` szöveget, akkor a teszt elbukott. \
-    (Mappa létrehozáskor, ha az "Already exists" szöveget látjuk, akkor is sikeres, hiszen létezik a mappa).
+   (Mappa létrehozáskor, ha az "Already exists" szöveget látjuk, akkor is sikeres, hiszen létezik a mappa).
 
 > [!TIP]
 > PowerShell esetén a `$LASTEXITCODE` változó fogja tárolni a legutóbbi kilépési kódot.
@@ -23,8 +23,8 @@
 
 ![time](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FOE-NIK-projects%2FDevEnv-WebService%2Frefs%2Fheads%2F_services%2Ftimestamp.json) ![summary](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FOE-NIK-projects%2FDevEnv-WebService%2Frefs%2Fheads%2F_services%2Fsummary.json)
 
-| Feltétel                                                    | Eredmény                                                                                                                                                      |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Feltétel                                                    |                                                                           Eredmény                                                                            |
+| :---------------------------------------------------------- | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | Távoli hozzáférés beállítása.                               | ![01](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FOE-NIK-projects%2FDevEnv-WebService%2Frefs%2Fheads%2F_services%2F01.json) |
 | SSH hitelesítés beállítása.                                 | ![02](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FOE-NIK-projects%2FDevEnv-WebService%2Frefs%2Fheads%2F_services%2F02.json) |
 | Szerver konfigurálása.                                      | ![03](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FOE-NIK-projects%2FDevEnv-WebService%2Frefs%2Fheads%2F_services%2F03.json) |
