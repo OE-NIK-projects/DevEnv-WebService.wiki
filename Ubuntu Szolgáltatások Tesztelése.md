@@ -17,6 +17,7 @@
 
 > [!TIP]
 > PowerShell esetén a `$LASTEXITCODE` változó fogja tárolni a legutóbbi kilépési kódot.
+> Api kéréseknél pedig a 2xx (pl: 201 Created) kód fogja jelezni a sikerességet.
 
 ## Legutóbbi tesztek eredményei
 
