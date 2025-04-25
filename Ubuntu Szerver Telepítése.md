@@ -277,7 +277,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
     - **Confirm your password**: Ismételjük meg a jelszót a megerősítéshez.
     - Kattintsunk a **Done** gombra a folytatáshoz.
 
-    [[/img/ubuntu-server/installation/3/16.jpg]]
+      [[/img/ubuntu-server/installation/3/16.jpg]]
 
 16. **Ubuntu Pro Frissítési Beállítások**
 
