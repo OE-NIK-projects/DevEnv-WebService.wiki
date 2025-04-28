@@ -82,22 +82,18 @@ $RouterPassword = 'lalilulelo'
 
 ## 3. A [setup.ps1](../blob/main/scripts/router/setup.ps1) szkript futtatása
 
-### Szkript instrukciók kiíratása
+A szkript részletes használati útmutatója elérhető **[itt](../blob/main/scripts/router)**.
 
-```
-./scripts/router/setup.ps1 help
-```
-
-### Szkript futtatása
+### Router konfigurálása a szkripttel
 
 ```
 ./scripts/router/setup.ps1 full
 ```
 
 > [!NOTE]
-> Az útvonalak a repo gyökeréhez képest vannak meghatározva.
+> A példa útvonal a repo gyökeréhez képest van meghatározva.
 
-<details><summary><b>Példa kimenet<b></summary>
+<details><summary><b>Példa kimenet</b></summary>
 
 > sh-5.2$ ./scripts/router/setup.ps1 full\
 > ${ \color{yellow} Running \space copy-pubkey.ps1 }$\
@@ -132,11 +128,13 @@ $RouterPassword = 'lalilulelo'
 
 </details>
 
-## 4. MikroTik CHR licenc aktiválása (opcionális, de ajánlott)
+## 4. MikroTik CHR próbalicenc aktiválása (opcionális, de ajánlott)
 
-MikroTik CHR eszközöknél lehetőség van 60 napos próbalecenszek igénylésre. Ehhez egy MikroTik fiók szükséges!
+MikroTik CHR eszközöknél lehetőség van 60 napos próbalicencek igénylésére. Ehhez egy **MikroTik fiók** szükséges!
 
-> [!WARNING]
-> A router sebessége limitálva van licenc nélkül!
+> [!IMPORTANT]
+> A router sebessége limitálva van az alap ingyenes licencel!
+>
+> Ha egy próbalicenc lejár 60 nap után az ezsköz többet nem fog frissítéseket kapni, de megőrzi a licenc szintjét és az álltala meghatározott maximum sebességet.
 
-További információért tekintse meg a [MikroTik dokumentációt](https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR#CloudHostedRouter,CHR-Freelicenses).
+További információért tekintse meg a [MikroTik CHR dokumentációt](https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR#CloudHostedRouter,CHR-Freelicenses)!
