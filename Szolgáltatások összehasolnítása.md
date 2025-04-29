@@ -50,10 +50,10 @@ A Gitea egyszerű, könnyű, nyílt forráskódú és ingyenes, minden lényeges
 
 #### Választás: Egyedi WebApp (Bun használatával)
 
-| Alternatíva                       | Előnyök                      | Hátrányok                                 |
-| --------------------------------- | ---------------------------- | ----------------------------------------- |
-| CMS (pl. WordPress)               | Gyors telepítés, sok funkció | Nem testreszabható, biztonsági kockázatok |
-| Keretrendszer (pl. Django, Flask) | Rugalmas, testreszabható     | Több fejlesztési idő, magas karbantartás  |
+| Alternatíva     | Előnyök                      | Hátrányok                                 |
+| --------------- | ---------------------------- | ----------------------------------------- |
+| CMS (WordPress) | Gyors telepítés, sok funkció | Nem testreszabható, biztonsági kockázatok |
+| Django, Flask   | Rugalmas, testreszabható     | Több fejlesztési idő, magas karbantartás  |
 
 #### Miért a Bun?
 
