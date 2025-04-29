@@ -9,7 +9,7 @@ Ez a rendszer terv a Boilerplate Kft. néhány fős szoftverfejlesztő vállalat
 
 # Tervezés
 
-A szolgáltatások összehasonlító táblázata elérhető [**itt**](Szolgáltatások-összehasolnítása).
+A szolgáltatásokat összehasonlító táblázat elérhető [**itt**](Szolgáltatások-összehasolnítása).
 
 ### Távoli elérés
 
@@ -17,7 +17,9 @@ A fejlesztők és rendszergazdák számára egy [WireGuard](https://www.wireguar
 
 ### Verzió kezelő rendszer és weboldal
 
-A hálóztaba egy [Ubuntu](https://ubuntu.com/) szerver lesz telepítve ami a szolgáltatásokat konténerizálva fogja kiszolgálni. A verzió kezelő rendszer szerepét a [Gitea](https://about.gitea.com/) fogja betölteni és a weboldal kiszolgálásárt a [Bun](https://bun.sh/) fog feleni. Ez a két szolgáltatás egy [nginx](https://nginx.org/) fordított proxyn fog keresztül menni, ami a formaglom titkosítástát fogja végezni.
+A hálóztaba egy [Ubuntu](https://ubuntu.com/) linux szerver lesz telepítve ami a szolgáltatásokat konténerizálva fogja kiszolgálni. A verzió kezelő rendszer szerepét a [Gitea](https://about.gitea.com/) fogja betölteni és a weboldal kiszolgálásárt a [Bun](https://bun.sh/) fog feleni. Ez a két szolgáltatás egy [nginx](https://nginx.org/) fordított proxyn fog keresztül menni, ami a formaglom titkosítástát fogja végezni.
+
+## Logikai topológia
 
 <img src="img/lnt.svg" width="100%">
 
