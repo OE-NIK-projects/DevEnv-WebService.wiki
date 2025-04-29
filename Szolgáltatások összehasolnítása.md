@@ -65,9 +65,9 @@ A választott szolgáltatások – **Ubuntu**, **Nginx**, **Gitea** és **egyedi
 
 # Szolgáltatások összefoglaló táblázata
 
-| Szolgáltatás típusa        | Választás           | Előnyök                              | Alternatívák                     |
-| -------------------------- | ------------------- | ------------------------------------ | -------------------------------- |
-| Szerver Operációs Rendszer | Ubuntu              | Ingyenes, stabil, nagy közösség      | Debian, CentOS, Windows Server   |
-| Reverse Proxy Szolgáltatás | Nginx               | Könnyű, nagy teljesítményű, ingyenes | Apache, Caddy, HAProxy           |
-| Git Szolgáltatás           | Gitea               | Egyszerű, nyílt forráskódú, ingyenes | GitLab, GitHub, Bitbucket        |
-| Webalkalmazás              | Egyedi WebApp (Bun) | Gyors, testreszabható, ingyenes      | CMS (WordPress), Keretrendszerek |
+| Szolgáltatás típusa        | Választás           | Előnyök                              | Alternatívák                   |
+| -------------------------- | ------------------- | ------------------------------------ | ------------------------------ |
+| Szerver Operációs Rendszer | Ubuntu              | Ingyenes, stabil, nagy közösség      | Debian, CentOS, Windows Server |
+| Reverse Proxy Szolgáltatás | Nginx               | Könnyű, nagy teljesítményű, ingyenes | Apache, Caddy, HAProxy         |
+| Git Szolgáltatás           | Gitea               | Egyszerű, nyílt forráskódú, ingyenes | GitLab, GitHub, Bitbucket      |
+| Webalkalmazás              | Egyedi WebApp (Bun) | Gyors, testreszabható, ingyenes      | CMS (WordPress), Django, Flask |
