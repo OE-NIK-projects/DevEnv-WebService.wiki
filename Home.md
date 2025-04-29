@@ -21,7 +21,7 @@ A hálóztaba egy [Ubuntu](https://ubuntu.com/) linux szerver lesz telepítve am
 
 ## Logikai topológia
 
-<img src="img/lnt.svg" width="100%">
+<img src="img/lnt.png" width="100%">
 
 # Kivitelezés
 
