@@ -9,7 +9,7 @@ Ez a rendszer terv a Boilerplate Kft. néhány fős szoftverfejlesztő vállalat
 
 # Tervezés
 
-A szolgáltatások terve elérhető [**itt**]().
+A szolgáltatások összehasonlító táblázata elérhető [**itt**](Szolgáltatások-összehasolnítása).
 
 ### Távoli elérés
 
