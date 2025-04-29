@@ -36,7 +36,7 @@ A használt szkriptek és konfigurációs fájlok elérhetőek [**itt**](..).
 | vmnet1 | host-only |                 | vmnet1          | nem  | 192.168.10.0/23 |
 | vnmet8 | NAT       | NAT             | vnmet8          | igen | 10.0.0.0/24     |
 
-[VMWare Workstation útmutató](Virtuális-Hálózatok)
+A virtuális hálózatok beállításának menete elérhető [**itt**](Virtuális-Hálózatok).
 
 ## Virtuális gépek
 
