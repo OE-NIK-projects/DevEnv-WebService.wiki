@@ -1,18 +1,31 @@
 # Boilerplate Kft. Hálózati és Szolgáltatási Infrastruktúra Projekt
 
-A Boilerplate Kft. egy kis költségvetésű, webalkalmazás-fejlesztéssel és projektmenedzsmenttel foglalkozó vállalkozás. A cél egy költséghatékony, Docker-alapú infrastruktúra kialakítása, amely egyetlen Ubuntu 24.04 LTS szerveren fut, egy MikroTik routerrel biztosítja a hálózati funkcionalitást, valamint támogatja a belső hálózaton működő Windows és Linux klienseket, amelyeken a fejlesztéshez szükséges alkalmazások telepítve vannak.
-
-### Készítette
-
-- Szabó benedek
+**Készítette**:
+- Szabó Benedek
 - Szidor Patrik
 - Törőcsik Ádám
+
+Ez a rendszer terv a Boilerplate Kft. néhány fős szoftverfejlesztő vállalat számára készült. A vállalat jelenleg nagyban függ külső szolgáltatóktól és saját belső rendszert szeretne. A verzió kezelő rendszert és a weboldalt saját maga akarja szolgáltatni. Ezek mellet egyszerűbbé és biztonságossabá szeretné tenni a tavoli munkát.
+
+# Tervezés
+
+A szolgáltatások terve elérhető [**itt**]().
+
+### Távoli elérés
+
+A fejlesztők és rendszergazdák számára egy [WireGuard](https://www.wireguard.com/) VPN szolgáltatás lesz telepítve az iroda álltal használt [MikroTik](https://mikrotik.com/) forgalomirányítóra. A rendszer gazda aki hozzáféréssel rendelkezik a forgalomirányítóhoz fog felelni a kulcsok létrehozásért és kiosztásáért.
+
+### Verzió kezelő rendszer és weboldal
+
+A hálóztaba egy [Ubuntu](https://ubuntu.com/) szerver lesz telepítve ami a szolgáltatásokat konténerizálva fogja kiszolgálni. A verzió kezelő rendszer szerepét a [Gitea](https://about.gitea.com/) fogja betölteni és a weboldal kiszolgálásárt a [Bun](https://bun.sh/) fog feleni. Ez a két szolgáltatás egy [nginx](https://nginx.org/) fordított proxyn fog keresztül menni, ami a formaglom titkosítástát fogja végezni.
+
+<img src="img/lnt.svg" width="100%">
 
 # Kivitelezés
 
 A kivitelezéshez VMWare Workstation-t használtunk.
 
-A használt szkriptek és konfigurációs fájlok elérhetőek [itt](..).
+A használt szkriptek és konfigurációs fájlok elérhetőek [**itt**](..).
 
 ## Virtuális hálózatok
 
