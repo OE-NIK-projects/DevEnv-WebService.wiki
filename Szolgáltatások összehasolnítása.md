@@ -8,11 +8,11 @@ Az alábbi táblázatban összefoglaljuk a kiválasztott szolgáltatásokat, az 
 
 #### Választás: Ubuntu
 
-| Alternatíva    | Előnyök                       | Hátrányok                                           |
-| -------------- | ----------------------------- | --------------------------------------------------- |
-| Debian         | Stabil, nagy közösség         | Kevésbé felhasználóbarát, lassabb frissítési ciklus |
-| CentOS         | Stabil, hosszú távú támogatás | Nem ingyenes (Red Hat), kevésbé felhasználóbarát    |
-| Windows Server | Jó Microsoft integráció       | Drága licenc, nagy erőforrásigény                   |
+| Alternatíva    | Előnyök                           | Hátrányok                                           |
+| -------------- | --------------------------------- | --------------------------------------------------- |
+| Debian         | Stabil, nagy közösség             | Kevésbé felhasználóbarát, lassabb frissítési ciklus |
+| RHEL           | Stabil, kereskedelmi felhasználás | Drága licenc                                        |
+| Windows Server | Jó Microsoft integráció           | Nagyon drága licenc, nagy erőforrásigény            |
 
 #### Miért az Ubuntu?
 
@@ -26,7 +26,7 @@ Az Ubuntu ingyenes, nyílt forráskódú, stabil és könnyen telepíthető, nag
 | ------------------ | --------------------------------- | ----------------------------------------------- |
 | Apache HTTP Server | Érett, sok modul, jó dokumentáció | Erőforrás-igényesebb, bonyolultabb konfiguráció |
 | Caddy              | Automatikus HTTPS, egyszerű       | Kevésbé érett, kisebb közösség                  |
-| HAProxy            | Kiváló terheléselosztás           | Túlzott egy szerverhez                          |
+| HAProxy            | Rugalmas terheléselosztás         | Komplex konfiguráció, manuális skálázás         |
 
 #### Miért az Nginx?
 
@@ -36,11 +36,11 @@ Az Nginx könnyű, nagy teljesítményű, egyszerűen konfigurálható, és ingy
 
 #### Választás: Gitea
 
-| Alternatíva       | Előnyök                           | Hátrányok                                |
-| ----------------- | --------------------------------- | ---------------------------------------- |
-| GitLab            | Funkciókban gazdag, nagy közösség | Nagy erőforrásigény, bonyolult telepítés |
-| GitHub Enterprise | Ismert felület, jó integrációk    | Drága licenc, nagy erőforrásigény        |
-| Bitbucket Server  | Atlassian integráció              | Licencköltség, nehezebb, mint a Gitea    |
+| Alternatíva       | Előnyök                           | Hátrányok                                   |
+| ----------------- | --------------------------------- | ------------------------------------------- |
+| GitLab            | Funkciókban gazdag, nagy közösség | Nagy erőforrásigény, bonyolult karbartartás |
+| GitHub Enterprise | Ismert felület, jó integrációk    | Drága licenc, külső szolgáltatás            |
+| Bitbucket Server  | Atlassian integráció, ingyenes    | Nehezebb, mint a Gitea                      |
 
 #### Miért a Gitea?
 
