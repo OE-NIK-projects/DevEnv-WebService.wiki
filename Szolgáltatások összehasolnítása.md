@@ -1,6 +1,6 @@
-A Boilerplate Kft. egy kis szoftverfejlesztő cég, amelynek nagyon kicsi a költségvetése, és előnyben részesíti az ingyenes és nyílt forráskódú megoldásokat. Az alábbiakban bemutatjuk a szerver szolgáltatások kiválasztását, figyelembe véve a költséghatékonyságot, funkcionalitást, könnyű használatot, valamint a közösségi támogatást. A szerver operációs rendszerként az Ubuntu lett a választás, a webalkalmazás pedig a Bun-t használja.
+A Boilerplate Kft. egy alacsony költségvetésű szoftverfejlesztő cég, ezért előnyben részesíti az ingyenes és nyílt forráskódú megoldásokat. Az alábbiakban összevetünk különböző technológiákat, figyelembe véve a költséghatékonyságukat, funkcionalitásukat, komplexitásukat, stabilitásukat és támogatottságukat.
 
-## Szolgáltatások és alternatívák
+# Szolgáltatások és alternatívák
 
 Az alábbi táblázatban összefoglaljuk a kiválasztott szolgáltatásokat, az alternatívákat, valamint azok előnyeit és hátrányait:
 
@@ -63,7 +63,7 @@ A Bun egy modern, gyors JavaScript futtatókörnyezet, amely ingyenes és nyílt
 
 A választott szolgáltatások – **Ubuntu**, **Nginx**, **Gitea** és **egyedi WebApp (Bun használatával)** – költséghatékonyak, nyílt forráskódúak, és megfelelnek a Boilerplate Kft. alacsony költségvetésének és preferenciáinak. Az Ubuntu stabilitást, az Nginx teljesítményt, a Gitea egyszerűséget, a Bun pedig rugalmasságot biztosít.
 
-# Szolgáltatások összefoglaló táblázata
+## Szolgáltatások összefoglaló táblázata
 
 | Szolgáltatás típusa        | Választás           | Előnyök                              | Alternatívák                   |
 | -------------------------- | ------------------- | ------------------------------------ | ------------------------------ |
@@ -71,3 +71,14 @@ A választott szolgáltatások – **Ubuntu**, **Nginx**, **Gitea** és **egyedi
 | Reverse Proxy Szolgáltatás | Nginx               | Könnyű, nagy teljesítményű, ingyenes | Apache, Caddy, HAProxy         |
 | Git Szolgáltatás           | Gitea               | Egyszerű, nyílt forráskódú, ingyenes | GitLab, GitHub, Bitbucket      |
 | Webalkalmazás              | Egyedi WebApp (Bun) | Gyors, testreszabható, ingyenes      | CMS (WordPress), Django, Flask |
+
+# VPN technológia
+
+| Technológia   | Előnyök                                                              | Hátrányok                                                              |
+| ------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| IPSec         | Gyors és megbízható.                                                 | Komplikáltabb konfiguráció.                                            |
+| OpenVPN       | Remek támogatás a legtöbb platformon.                                | Alacsonyabb teljesítmény és magasabb erőforrás igény.                  |
+| SoftEther VPN | Jó teljesítmény, könnyű telepítés és számos autentikációs lehetőség. | A kliens korlátozott funkciókkal rendelkezik több platformon is.       |
+| WireGuard     | Kiváló teljesítmény, alacsony erőforrás igény és könnyű telepítés.   | Egyszerű kialakítása miatt kevésbé alkalmas összetetteb rendszerekhez. |
+
+A választás a **WireGuard**-ra esett. Mivel ingyenes, nyílt forráskódú, könnyen karbantartható és remek teljesítményt nyújt alacsony erőforrás igénye ellenére, ideális kisebb vállaltok számára.
