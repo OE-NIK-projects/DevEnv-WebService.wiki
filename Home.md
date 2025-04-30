@@ -5,19 +5,26 @@
 - Szidor Patrik
 - Törőcsik Ádám
 
-Ez a rendszer terv a Boilerplate Kft. néhány fős szoftverfejlesztő vállalat számára készült. A vállalat jelenleg nagyban függ külső szolgáltatóktól és saját belső rendszert szeretne. A verzió kezelő rendszert és a weboldalt saját maga akarja szolgáltatni. Ezek mellet egyszerűbbé és biztonságossabá szeretné tenni a tavoli munkát.
+Ez a rendszer terv a Boilerplate Kft. néhány fős szoftverfejlesztő vállalat számára készült.
+A vállalat jelenleg nagyban függ külső szolgáltatóktól és saját belső rendszert szeretne.
+A verzió kezelő rendszert és a weboldalt saját maga akarja szolgáltatni.
+Ezek mellet egyszerűbbé és biztonságosabbá szeretné tenni a tavoli munkát.
 
 # Tervezés
 
-A szolgáltatásokat összehasonlító táblázat elérhető [**itt**](Szolgáltatások-összehasolnítása).
+A tervezés folyamán több lehetséges technológiát is felmértünk és összevetettünk.
+Ennek az eredménye és a végső választások megtekinthetőek [**itt**](Szolgáltatások-összehasolnítása).
 
 ### Távoli elérés
 
-A fejlesztők és rendszergazdák számára egy [WireGuard](https://www.wireguard.com/) VPN szolgáltatás lesz telepítve az iroda álltal használt [MikroTik](https://mikrotik.com/) forgalomirányítóra. A rendszer gazda aki hozzáféréssel rendelkezik a forgalomirányítóhoz fog felelni a kulcsok létrehozásért és kiosztásáért.
+A fejlesztők és rendszergazdák számára egy [WireGuard](https://www.wireguard.com/) VPN szolgáltatás lesz telepítve az iroda álltal használt [MikroTik](https://mikrotik.com/) forgalomirányítóra.
+A rendszer gazda aki hozzáféréssel rendelkezik a forgalomirányítóhoz fog felelni a kulcsok létrehozásért és kiosztásáért.
 
 ### Verzió kezelő rendszer és weboldal
 
-A hálóztaba egy [Ubuntu](https://ubuntu.com/) linux szerver lesz telepítve ami a szolgáltatásokat konténerizálva fogja kiszolgálni. A verzió kezelő rendszer szerepét a [Gitea](https://about.gitea.com/) fogja betölteni és a weboldal kiszolgálásárt a [Bun](https://bun.sh/) fog feleni. Ez a két szolgáltatás egy [nginx](https://nginx.org/) fordított proxyn fog keresztül menni, ami a formaglom titkosítástát fogja végezni.
+A hálóztaba egy [Ubuntu](https://ubuntu.com/) linux szerver lesz telepítve ami a szolgáltatásokat konténerizálva fogja kiszolgálni.
+A verzió kezelő rendszer szerepét a [Gitea](https://about.gitea.com/) fogja betölteni és a weboldal kiszolgálásárt a [Bun](https://bun.sh/) fog feleni.
+Ez a két szolgáltatás egy [nginx](https://nginx.org/) fordított proxyn fog keresztül menni, ami a formaglom titkosítástát fogja végezni.
 
 ## Logikai topológia
 
