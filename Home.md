@@ -28,13 +28,21 @@ Ez a két szolgáltatás egy [nginx](https://nginx.org/) fordított proxyn fog k
 
 ## Logikai topológia
 
-<img src="img/lnt.png" width="100%">
+[[/img/lnt.png]]
 
 # Kivitelezés
 
-A kivitelezéshez VMWare Workstation-t használtunk.
+> [!IMPORTANT]
+> A kivitelezéshez **VMWare Workstation 17.6**-ot használtunk. Korábbi VMWare verziók használata inkompatibilitásokhoz vezethet!
+>
+> A VMWare Player nem rendelkezik minden szükséges funkciókkal!
 
-A használt szkriptek és konfigurációs fájlok elérhetőek [**itt**](..).
+A projekt összeállításhoz szükséges szkriptek és konfigurációs fájlok elérhetőek [**itt**](..).
+
+Fájlok beszerzése **git** használatával:
+```
+git clone https://github.com/OE-NIK-projects/DevEnv-WebService.git
+```
 
 ## Virtuális hálózatok
 
@@ -45,7 +53,7 @@ A használt szkriptek és konfigurációs fájlok elérhetőek [**itt**](..).
 | vmnet1 | host-only |                 | vmnet1          | nem  | 192.168.10.0/23 |
 | vnmet8 | NAT       | NAT             | vnmet8          | igen | 10.0.0.0/24     |
 
-A virtuális hálózatok beállításának menete elérhető [**itt**](Virtuális-Hálózatok).
+A virtuális hálózatok beállításának menete megtekinthető [**itt**](Virtuális-Hálózatok).
 
 ## Virtuális gépek
 
