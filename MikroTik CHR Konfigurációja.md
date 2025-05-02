@@ -1,4 +1,4 @@
-RouterOS verzió: 7.18
+**RouterOS verzió: 7.18**
 
 ## Alap felhasználó
 
@@ -85,7 +85,7 @@ A router cím fordítást végez a belszó hálózat és a WireGuard hálózat s
 
 Az alábbi szkripteknek a futtatásával lehet a routert konfigurálni. A PowerShell telepítő szkriptek is ezeket használják.
 
-- [Alap beállítások](../blob/main/config/router/basic.rsc)
-- [DNS szerver](../blob/main/config/router/dns.rsc)
-- [WireGuard VPN](../blob/main/config/router/wg.rsc)
-- [Tűzfal szűrők](../blob/main/config/router/firewall.rsc)
+- [**Alap beállítások**](../blob/main/config/router/basic.rsc)
+- [**DNS szerver**](../blob/main/config/router/dns.rsc)
+- [**WireGuard VPN**](../blob/main/config/router/wg.rsc)
+- [**Tűzfal szűrő szabályok**](../blob/main/config/router/firewall.rsc)

@@ -51,15 +51,16 @@ A virtuális hálózatok beállításának menete elérhető [**itt**](Virtuáli
 
 ### MikroTik Cloud Hosted Router
 
-- [Specifikáció](MikroTik-CHR)
-- [Telepítés](MikroTik-CHR-Telepítése)
-- [Tesztelés](MikroTik-CHR-Tesztelése)
+- [**Specifikáció**](MikroTik-CHR-Specifikációja)
+- [**Konfiguráció**](MikroTik-CHR-Konfigurációja)
+- [**Telepítés**](MikroTik-CHR-Telepítése)
+- [**Tesztelés**](MikroTik-CHR-Tesztelése)
 
 ### Ubuntu szerver
 
-- [Specifikáció](Ubuntu-Szerver)
-- [Telepítés](Ubuntu-Szerver-Telepítése)
-- [Tesztelés](Ubuntu-Szolgáltatások-Tesztelése)
+- [**Specifikáció**](Ubuntu-Szerver)
+- [**Telepítés**](Ubuntu-Szerver-Telepítése)
+- [**Tesztelés**](Ubuntu-Szolgáltatások-Tesztelése)
 
 ### Ubuntu kliens
 
