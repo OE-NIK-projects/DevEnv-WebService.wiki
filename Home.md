@@ -44,6 +44,8 @@ Fájlok beszerzése **git** használatával:
 git clone https://github.com/OE-NIK-projects/DevEnv-WebService.git
 ```
 
+A projekt egyes részei más szoftvereket is igényelnelek a konfiguráló szkriptek futtatásához és telepített eszközök eléréséhez. Ezek fel lesznek tűntetve az adott oldalak tetején.
+
 ## Virtuális hálózatok
 
 ### VMWare virtuális interfészek
@@ -70,9 +72,9 @@ A virtuális hálózatok beállításának menete megtekinthető [**itt**](Virtu
 - [**Telepítés**](Ubuntu-Szerver-Telepítése)
 - [**Tesztelés**](Ubuntu-Szolgáltatások-Tesztelése)
 
-### Ubuntu kliens
+### Linux Mint kliens
 
-TODO
+- [**Telepítés**](Linux-Mint-Telepítése)
 
 ### Windows kliens
 
