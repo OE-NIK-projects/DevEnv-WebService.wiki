@@ -75,7 +75,9 @@ A virtuális hálózatok beállításának menete megtekinthető [**itt**](Virtu
 ### Linux Mint kliens
 
 - [**Telepítés**](Linux-Mint-Telepítése)
+- [**Tesztelés**] TODO
 
 ### Windows kliens
 
-TODO
+- [**Telepítés**](Windows-11-Pro-Telepítése)
+- [**Tesztelés**] TODO
