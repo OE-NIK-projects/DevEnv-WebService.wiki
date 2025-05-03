@@ -1,0 +1,92 @@
+**Hivatalos segédlet:**
+
+<https://www.microsoft.com/en-us/windowsinsider/cleaninstall>
+
+> [!IMPORTANT]
+> A [**forgalomirányító sikeres telepítése**](MikroTik-CHR-Telepítése) szükséges a továbbiakhoz!
+
+## 1. **ISO fájl letöltése**
+
+<https://www.microsoft.com/en-us/software-download/windows11>
+
+## 2. VMWare Workstation 17 virtuális gép létrehozása
+
+<details><summary><b>Lépések</b></summary>
+
+1. Hozzunk létre egy új virtuális gépet és válasszuk ki a tipikus telepítési módot! Ezt megtehetjük a `File`>`New Virtual Machine...` menüponttal!
+
+   [[/img/win/01.jpg]]
+
+2. Válasszuk ki a letöltött **iso** fájlt!
+
+   [[/img/win/02.jpg]]
+
+3. Nevezzük el a virtuális gépet és válasszuk ki a telepítés helyét!
+
+   [[/img/win/03.jpg]]
+
+4. Adjunk meg/Generáljunk egy jelszót a virtuális gép titkosítására!
+
+   [[/img/win/04.jpg]]
+
+5. Adjunk legalább 64 GB tárhelyet a virtuális gépnek!
+
+   [[/img/win/05.jpg]]
+
+6. Válasszuk ki a hardware személyre szabása opciót!
+
+   [[/img/win/06.jpg]]
+
+7. Állítsuk át a hálózati adaptert, hogy a `vmnet1`-et használja! Itt van lehetőségünk megváltoztatni a rendelkezésre álló memória mennyiségét és a processzor magok számát.
+
+   [[/img/win/07.jpg]]
+
+8. Pipáljuk be, hogy el szeretnénk indítani a virtuális gépet a konfigurálás befejeztével!
+
+   [[/img/win/08.jpg]]
+
+</details>
+
+## 3. Windows 11 Pro telepítése
+
+<details><summary><b>Lépések</b></summary>
+
+9. Válasszuk ki a kívánt rendszer nyelvet, idő és pénznem formátumot!
+
+   [[/img/win/09.jpg]]
+
+10. Válasszuk ki a kívánt billentyűzet kiosztást!
+
+    [[/img/win/10.jpg]]
+
+11. Válasszuk ki a telepítés opciót és fogadjuk el, hogy törlődni fognak a fájlok!
+
+    [[/img/win/11.jpg]]
+
+12. Válasszuk ki, hogy nincs termékkulcsunk!
+
+    [[/img/win/12.jpg]]
+
+13. Válasszuk ki a Windows 11 Pro opciót!
+
+    [[/img/win/13.jpg]]
+
+14. Fogadjuk el a licencfeltételeket!
+
+    [[/img/win/14.jpg]]
+
+15. Válasszuk ki a megfelelő tárolót és haladjunk tovább!
+
+    [[/img/win/15.jpg]]
+
+16. Nyomjunk a telepítés gombra!
+
+    [[/img/win/16.jpg]]
+
+17. Várjuk meg a telepítést!
+
+    > A telepítés huzamosabb ideig is eltarthat és a rendszer többször is újraindulhat!
+
+    [[/img/win/17.jpg]]
+
+</details>
