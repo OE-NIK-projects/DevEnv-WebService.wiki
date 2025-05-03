@@ -89,7 +89,59 @@
 
     [[/img/win/17.jpg]]
 
-</details>
+18. Válasszuk ki a megfelelő régiót!
+
+    [[/img/win/18.jpg]]
+
+19. Válasszuk ki a megfelelő billentyű kiosztást!
+
+    [[/img/win/19.jpg]]
+
+20. (Opcionális) Adjunk hozzá más kiosztásokat!
+
+    [[/img/win/20.jpg]]
+
+21. Várjuk meg amíg újraindul a rendszer!
+
+    [[/img/win/21.jpg]]
+
+22. Nevezzük el a gépet!
+
+    [[/img/win/22.jpg]]
+
+23. Válasszuk ki, hogyan szeretnénk használni a gépet!
+
+    [[/img/win/23.jpg]]
+
+24. Jelentkezzünk be egy microsoft fiókkal!
+
+    > Van lehetőség lokális felhasználó létrehozására, de ezt a dokumentációban nem fedjük le.
+
+    [[/img/win/24.jpg]]
+
+25. Utasítsuk el!
+
+    [[/img/win/25.jpg]]
+
+26. Utasítsuk el!
+
+    [[/img/win/26.jpg]]
+
+27. Utasítsuk el!
+
+    [[/img/win/27.jpg]]
+
+28. Utasítsuk el!
+
+    [[/img/win/28.jpg]]
+
+29. Utasítsuk el!
+
+    [[/img/win/29.jpg]]
+
+30. Várjunk!
+
+    [[/img/win/30.jpg]]
 
 ## 4. Fejlesztői környezet telepítése
 
@@ -100,23 +152,23 @@
 
 <details><summary><b>Lépések</b></summary>
 
-18. Indítsuk el a `PowerShell`-t rendszergazdaként!
+31. Indítsuk el a `PowerShell`-t rendszergazdaként!
 
-    [[/img/win/18.jpg]]
+    [[/img/win/31.jpg]]
 
-19. Engedélyezzük, hogy futhasson rendszergazdaként!
+32. Engedélyezzük, hogy futhasson rendszergazdaként!
 
-    [[/img/win/19.jpg]]
+    [[/img/win/32.jpg]]
 
-20. A PowerShell végrehajtási házirendjének engedélyeznie kell a távoli szkriptek futtatását!
+33. A PowerShell végrehajtási házirendjének engedélyeznie kell a távoli szkriptek futtatását!
 
     ```ps1
     Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
     ```
 
-    [[/img/win/20.jpg]]
+    [[/img/win/33.jpg]]
 
-21. Telepítsük a szükséges fejlesztői eszközöket a [távoli szkriptünk](../tree/main/scripts/client/Developer-Tools-Installer.ps1) segítségével!
+34. Telepítsük a szükséges fejlesztői eszközöket a [távoli szkriptünk](../tree/main/scripts/client/Developer-Tools-Installer.ps1) segítségével!
 
     > Részletesebb információ a szkriptről és annak tesztreszabásáról bővebben [itt](../tree/main/scripts/client/).
 
@@ -124,16 +176,16 @@
     irm https://raw.githubusercontent.com/OE-NIK-projects/DevEnv-WebService/refs/heads/main/scripts/client/Developer-Tools-Installer.ps1 | iex
     ```
 
-    [[/img/win/21.jpg]]
+    [[/img/win/34.jpg]]
 
-22. Várjuk meg az eszközök telepítését!
+35. Várjuk meg az eszközök telepítését!
 
     <details><summary><b>Példa kimenet</b></summary>
 
-    [[/img/win/22.jpg]]
-    [[/img/win/23.jpg]]
-    [[/img/win/24.jpg]]
-    [[/img/win/25.jpg]]
+    [[/img/win/35.jpg]]
+    [[/img/win/36.jpg]]
+    [[/img/win/37.jpg]]
+    [[/img/win/38.jpg]]
 
     </details>
 
@@ -153,10 +205,10 @@
 
     </details>
 
-    [[/img/win/26.jpg]]
+    [[/img/win/39.jpg]]
 
-23. Indítsuk újra a rendszert, hogy életbe lépjenek a változások!
+36. Indítsuk újra a rendszert, hogy életbe lépjenek a változások!
 
-    [[/img/win/27.jpg]]
+    [[/img/win/40.jpg]]
 
 </details>
