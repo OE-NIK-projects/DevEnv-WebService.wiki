@@ -76,7 +76,7 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
 - **Főbb lépések**:
   - Távoli hozzáférés beállítása (felhasználónév, hoszt).
   - SSH kulcs generálása és feltöltése.
-  - Szerver konfigurálása (Docker és Docker Compose telepítése, csomagtisztítás).
+  - Szerver konfigurálása (Docker, Docker Compose, Webmin telepítése, csomagtisztítás, tűzfal konfigurálása).
   - Gitea könyvtárak létrehozása, fájlok feltöltése (docker-compose.yml, tanúsítványok, webapp).
   - Gitea indítása a `setup.ps1` szkripttel.
   - Hozzáférési információk kiírása (URL-ek, admin adatok).
@@ -391,3 +391,48 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
 - **Kapcsolat más szkriptekkel**:
   - A `values.ps1` biztosítja a repóok adatait (`$Repositories`).
   - A `send-api-request.ps1` kezeli az API kéréseket.
+
+## 17. **[enable-auto-backup.ps1](../blob/main/scripts/server/gitea-scripts/backup/enable-auto-backup.ps1)**
+
+- **Cél**: Automatikus Gitea backup rendszer beállítása Systemd szolgáltatás és timer segítségével a távoli szerveren.
+- **Főbb lépések**:
+  - **Ellenőrzés**: Megvizsgálja, hogy a `gitea-backup.ps1` szkript létezik-e a megadott útvonalon (`$BackupScript`).
+  - **Végrehajthatóvá tétele**: A `chmod +x` paranccsal végrehajthatóvá teszi a backup szkriptet.
+  - **Systemd Service Fájl Létrehozása**:
+    - Létrehoz egy `gitea-backup.service` fájlt az `/etc/systemd/system/` könyvtárban, amely:
+      - Leírja a Gitea backup szolgáltatást.
+      - A `network.target` és `docker.service` után indul.
+      - `oneshot` típusú, `ubuntu` felhasználóval fut.
+      - A `gitea-backup.ps1` szkriptet indítja a `$BackupDir` munkakönyvtárból.
+  - **Systemd Timer Fájl Létrehozása**:
+    - Létrehoz egy `gitea-backup.timer` fájlt az `/etc/systemd/system/` könyvtárban, amely:
+      - Napi futtatást állít be (`OnCalendar=daily`).
+      - `Persistent=true` beállítással biztosítja, hogy a kihagyott futtatások pótolva legyenek.
+  - **Systemd Konfiguráció Aktiválása**:
+    - Futtatja a `systemctl daemon-reload` parancsot a konfiguráció frissítéséhez.
+    - Engedélyezi és elindítja a `gitea-backup.timer`-t a `systemctl enable` és `systemctl start` parancsokkal.
+  - **Logolás és Hibakezelés**:
+    - A `write-message.ps1` szkripttel logolja a lépéseket (pl. "Systemd setup completed").
+    - Hibák esetén (pl. szkript nem található) hibaüzenetet ír ki és kilép.
+- **Kapcsolat más szkriptekkel**:
+  - A `write-message.ps1` szkriptet importálja a logoláshoz.
+  - A `gitea-backup.ps1` szkriptet használja a backup logikájának végrehajtásához.
+
+## 18. **[gitea-backup.ps1](../blob/main/scripts/server/gitea-scripts/backup/gitea-backup.ps1)**
+
+- **Cél**: Gitea adatbázis és fájlok backup-jának létrehozása, majd áthelyezése a backup könyvtárba.
+- **Főbb lépések**:
+  - **Indítás Naplózása**: A backup indulásának időpontját rögzíti a `gitea-backup.log` fájlba.
+  - **Gitea Dump Létrehozása**:
+    - A `docker compose exec gitea gitea dump` paranccsal létrehoz egy ZIP fájlt a Gitea adatbázisról és fájlokról a `/home/ubuntu/services/gitea/data/` könyvtárban.
+    - A kimenetet és hibákat a `gitea-backup.log` fájlba irányítja.
+    - Ha a parancs sikertelen, hibát jelez és kilép.
+  - **Backup Áthelyezése**:
+    - A generált ZIP fájlt (`*.zip`) áthelyezi a `$BackupDir` (`/home/ubuntu/services/gitea-backups`) könyvtárba a `Move-Item` paranccsal.
+    - A művelet sikerességét ellenőrzi, és a befejezés időpontját naplózza.
+  - **Logolás és Hibakezelés**:
+    - A lépéseket közvetlenül a `gitea-backup.log` fájlba írja (`[Info]`, `[Success]`, `[Error]` előtaggal).
+    - Hibák esetén (pl. áthelyezési hiba) hibaüzenetet rögzít és kilép.
+- **Kapcsolat más szkriptekkel**:
+  - Az `enable-auto-backup.ps1` szkript által ütemezve fut.
+  - A `docker-compose.yml` fájlt használja a Gitea konténer eléréséhez.
