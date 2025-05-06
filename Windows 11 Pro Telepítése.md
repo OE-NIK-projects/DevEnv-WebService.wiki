@@ -143,6 +143,8 @@
 
     [[/img/win/30.jpg]]
 
+</details>
+
 ## 4. Fejlesztői környezet telepítése
 
 ### Előkövetelmények
