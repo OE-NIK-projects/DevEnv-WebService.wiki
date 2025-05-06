@@ -407,5 +407,14 @@ $EnvVars = @{
 [[/img/ubuntu-server/installation/3/25.jpg]]
 [[/img/ubuntu-server/installation/3/26.jpg]]
 [[/img/ubuntu-server/installation/3/27.jpg]]
+[[/img/ubuntu-server/installation/3/28.jpg]]
+[[/img/ubuntu-server/installation/3/29.jpg]]
+[[/img/ubuntu-server/installation/3/30.jpg]]
+[[/img/ubuntu-server/installation/3/31.jpg]]
+[[/img/ubuntu-server/installation/3/32.jpg]]
+[[/img/ubuntu-server/installation/3/33.jpg]]
+[[/img/ubuntu-server/installation/3/34.jpg]]
+[[/img/ubuntu-server/installation/3/35.jpg]]
+[[/img/ubuntu-server/installation/3/36.jpg]]
 
 </details>
