@@ -1,10 +1,10 @@
 **Hivatalos segédlet:**\
 https://linuxmint-installation-guide.readthedocs.io/en/latest/index.html
 
-> [!IMPORTANT]
-> A [**forgalomirányító sikeres telepítése**](MikroTik-CHR-Telepítése) szükséges a továbbiakhoz!
-
 ## 1. Linux Mint 22 telepítő letöltése
+
+Töltsük le a **Cinnamon** kiadást a [Linux Mint weboldaláról](https://www.linuxmint.com/download.php)!
+[[/img/mint/00.png]]
 
 ## 2. VMWare Workstation 17 virtuális gép létrehozása
 
@@ -37,6 +37,9 @@ https://linuxmint-installation-guide.readthedocs.io/en/latest/index.html
 </details>
 
 ## 3. Linux Mint telepítése
+
+> [!IMPORTANT]
+> A [**forgalomirányító sikeres telepítése**](MikroTik-CHR-Telepítése) szükséges a továbbiakhoz!
 
 <details><summary><b>Lépések</b></summary>
 
@@ -74,3 +77,26 @@ https://linuxmint-installation-guide.readthedocs.io/en/latest/index.html
 [[/img/mint/19.png]]
 
 </details>
+
+## 4. Linux Mint konfigurálása
+
+> [!IMPORTANT]
+> A [**szerver sikeres telepítése**](Ubuntu-Szerver-Telepítése) szükséges a továbbiakhoz!
+
+Nyissunk meg egy terminál ablakot és futtassuk le az alábbi parancsot!
+
+```
+curl https://raw.githubusercontent.com/OE-NIK-projects/DevEnv-WebService/refs/heads/main/config/linux-client/config.sh | sh
+```
+
+[[/img/mint/20.png]]
+
+Adjuk meg a telepítéskor választott jelszót!
+
+[[/img/mint/21.png]]
+
+Ha a parancs sikeresen lefutott a virtuális gép automatikusan újraindul.
+
+[[/img/mint/22.png]]
+
+Amennyiben ez nem történik meg, ellenőrizzük, hogy virtuális gépek és hálózatok helyesen vannak-e konfigurálva, majd futtassa a paracsot újra!
