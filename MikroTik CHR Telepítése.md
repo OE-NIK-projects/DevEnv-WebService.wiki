@@ -1,74 +1,76 @@
-## Előkövetelmények
+**Hivatalos segédlet:**\
+https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR
+
+## További szükséges szoftverek
 
 - [OpenSSH](https://www.openssh.com/)
 - [PowerShell 7+](https://github.com/PowerShell/PowerShell/)
-- VMWare Workstation
 
-## 1. MikroTik CHR telepítése VMWare-be
+## 1. MikroTik CHR vmdk fájl letöltése
 
-> [!TIP]
-> Hivatalos segédlet: https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR
+Töltsük le a legfrissebb **7.18**-as Cloud Hosted Router **vmdk** lemezképet a [MikroTik weboldaláról](https://mikrotik.com/download) majd tömörítsük ki a zip archívumból a `.vmdk` fájlt egy tetszőleges helyre!
 
-<details><summary><b>Telepítés lépései</b></summary>
+[[/img/mikrotik/download.png]]
 
-1. Töltsük le a legfrissebb **7.18**-as Cloud Hosted Router **vmdk** lemezképet a [MikroTik weboldaláról](https://mikrotik.com/download) majd tömörítsük ki a zip archívumból a `.vmdk` fájlt egy tetszőleges helyre!
+## 2. VMWare Workstation 17 virtuális gép létrehozása
+
+<details><summary><b>Lépések</b></summary>
+
+1. Hozzunk létre egy új virtuális gépet és válasszuk ki a `Custom` telepítési módot! Ezt megtehetjük a `File`>`New Virtual Machine...` menüponttal!
 [[/img/mikrotik/01.png]]
 
-2. Hozzunk létre egy új virtuális gépet a VMWare-be! Ezt megtehetjük a `File`>`New Virtual Machine...` menüponttal.
+2. Az alapértelemezett beállítások megfelelnek, továbbléphetünk!
+[[/img/mikrotik/02.png]]
 
-3. Válasszuk ki a `Custom` konfigurációt!
+3. Válasszuk ki azt, hogy majd később telepítünk operációs rendszert!
 [[/img/mikrotik/03.png]]
 
-4. Az alapértelemezett beállítások megfelelnek, továbbléphetünk.
+4. Állítsuk be a vendég rendszer típusát `Linux`/`Other Linux 5.x kernel 64-bit`-re!
 [[/img/mikrotik/04.png]]
 
-5. Válasszuk ki azt, hogy majd később telepítünk operációs rendszert!
+5. Állítsunk be egy nevet az új virtuális gépnek!
 [[/img/mikrotik/05.png]]
 
-6. Válasszuk ki az `Other`/`Other 64-bit` verziót!
+6. Állítsunk be egy processzor magot!
 [[/img/mikrotik/06.png]]
 
-7. Állítsunk be egy nevet az új virtuális gépnek!
+7. Állítsunk be legalább 64 MB RAM-ot!
 [[/img/mikrotik/07.png]]
 
-8. Állítsunk be egy processzor magot.
+8. A hálózati beállításokkal majd később foglalkozunk.
 [[/img/mikrotik/08.png]]
 
-9. Állítsunk be legalább 256 MB RAM-ot.
+9. Válasszuk az ajánlott opciót!
 [[/img/mikrotik/09.png]]
 
-10. A hálózati beállításokkal majd később foglalkozunk.
+10. Válasszuk az ajánlott opciót!
 [[/img/mikrotik/10.png]]
 
-11. Válasszuk az ajánlott opciót!
+11. Válasszuk ki, hogy egy már létező lemezt szeretnénk használni!
 [[/img/mikrotik/11.png]]
 
-12. Válasszuk az ajánlott opciót!
+12. Válasszuk ki a kitömörített `.vmdk` fájlt!
 [[/img/mikrotik/12.png]]
 
-13. Válasszuk ki, hogy egy már létező lemezt szeretnénk használni!
+13. Nyomjunk rá a `Customize Hardware...` gombra!
 [[/img/mikrotik/13.png]]
 
-14. Válasszuk ki a kitömörített `.vmdk` fájlt!
+14. Adjunk a virtuális géphez két hálózati interfészt. Az első a `vmnet8`-at, a második pedig a `vmnet1`-et használja!
 [[/img/mikrotik/14.png]]
 
-15. Nyomjunk rá a `Customize Hardware...` gombra!
+15. Zárjuk be ezt az ablakot és fejezzük be a virtuális gép létrehozását!
 [[/img/mikrotik/15.png]]
 
-16. Adjunk a virtuális géphez két hálózati interfészt. Az első a `vmnet8`-at, a második pedig a `vmnet1`-et használja!
+16. Indítsuk el a virtuális gépet!
 [[/img/mikrotik/16.png]]
-
-17. Zárjuk be ezt az ablakot és fejezzük be a virtuális gép létrehozását!
-
-18. Indítsuk el a virtuális gépet!
-[[/img/mikrotik/18.png]]
 
 </details>
 
-## 2. Szükséges változókat beállítása a [values.ps1](../blob/main/scripts/router/values.ps1) fájlban
+## 3. Forgalomirányító konfigurálása
 
-**Példa konfiguráció**
+A letöltött repo-ban nyissuk meg a `scripts/router/values.ps1` fájlt és állítsuk be a szükséges változókat! Ha a létrehozott virtuális gép sikeresen a **10.0.0.128** címet kapta és a példa jelszó is megfelel akkor nincs ezzel teendő!
 
+**Alap konfiguráció:**
 ```ps1
 # A MikroTik forgalomirányító külső címe
 $RouterExternalAddress = '10.0.0.128'
@@ -78,20 +80,17 @@ $RouterPassword = 'lalilulelo'
 ```
 
 > [!NOTE]
-> Alap esetben a MikroTik router DHCP segítségével próbál címet választani a WAN interfészen. Ha megfelelően vannak beállítva a virtuális hálózatok az első kiosztott cím a **10.0.0.128** lesz.
+> Alap esetben a MikroTik forgalomirányító DHCP segítségével próbál címet választani a WAN interfészen. Ha megfelelően vannak beállítva a virtuális hálózatok és nem került még más virtuális gép bele, a forgalom irányító az első kiosztható címet fogja kapni ami a 10.0.0.128 lesz.
 
-## 3. A [setup.ps1](../blob/main/scripts/router/setup.ps1) szkript futtatása
+Ezt követően futtassuk le a [**scripts/router/setup.ps1**](../blob/main/scripts/router/setup.ps1) szkriptet! A szkript részletes használati útmutatója elérhető a [**scripts/router/README.md**](../blob/main/scripts/router) fájlban.
 
-A szkript részletes használati útmutatója elérhető **[itt](../blob/main/scripts/router)**.
-
-### Router konfigurálása a szkripttel
-
+**Példa parancs:**
 ```
 ./scripts/router/setup.ps1 full
 ```
 
 > [!NOTE]
-> A példa útvonal a repo gyökeréhez képest van meghatározva.
+> A példa feltételezi, hogy a jelenlegi mappa a repo gyökere.
 
 <details><summary><b>Példa kimenet</b></summary>
 
