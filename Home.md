@@ -28,7 +28,7 @@ Ez a két szolgáltatás egy [nginx](https://nginx.org/) fordított proxyn fog k
 
 ## Logikai topológia
 
-[[/img/lnt.png]]
+![lnt.png](./img/lnt.png)
 
 # Kivitelezés
 

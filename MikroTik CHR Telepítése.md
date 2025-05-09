@@ -10,59 +10,59 @@ https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR
 
 Töltsük le a legfrissebb **7.18**-as Cloud Hosted Router **vmdk** lemezképet a [MikroTik weboldaláról](https://mikrotik.com/download) majd tömörítsük ki a zip archívumból a `.vmdk` fájlt egy tetszőleges helyre!
 
-[[/img/mikrotik/download.png]]
+![00.png](./img/mikrotik/00.png)
 
 ## 2. VMWare Workstation 17 virtuális gép létrehozása
 
 <details><summary><b>Lépések</b></summary>
 
 1. Hozzunk létre egy új virtuális gépet és válasszuk ki a `Custom` telepítési módot! Ezt megtehetjük a `File`>`New Virtual Machine...` menüponttal!
-[[/img/mikrotik/01.png]]
+![01.png](./img/mikrotik/01.png)
 
 2. Az alapértelemezett beállítások megfelelnek, továbbléphetünk!
-[[/img/mikrotik/02.png]]
+![02.png](./img/mikrotik/02.png)
 
 3. Válasszuk ki azt, hogy majd később telepítünk operációs rendszert!
-[[/img/mikrotik/03.png]]
+![03.png](./img/mikrotik/03.png)
 
 4. Állítsuk be a vendég rendszer típusát `Linux`/`Other Linux 5.x kernel 64-bit`-re!
-[[/img/mikrotik/04.png]]
+![04.png](./img/mikrotik/04.png)
 
 5. Állítsunk be egy nevet az új virtuális gépnek!
-[[/img/mikrotik/05.png]]
+![05.png](./img/mikrotik/05.png)
 
 6. Állítsunk be egy processzor magot!
-[[/img/mikrotik/06.png]]
+![06.png](./img/mikrotik/06.png)
 
 7. Állítsunk be legalább 64 MB RAM-ot!
-[[/img/mikrotik/07.png]]
+![07.png](./img/mikrotik/07.png)
 
 8. A hálózati beállításokkal majd később foglalkozunk.
-[[/img/mikrotik/08.png]]
+![08.png](./img/mikrotik/08.png)
 
 9. Válasszuk az ajánlott opciót!
-[[/img/mikrotik/09.png]]
+![09.png](./img/mikrotik/09.png)
 
 10. Válasszuk az ajánlott opciót!
-[[/img/mikrotik/10.png]]
+![10.png](./img/mikrotik/10.png)
 
 11. Válasszuk ki, hogy egy már létező lemezt szeretnénk használni!
-[[/img/mikrotik/11.png]]
+![11.png](./img/mikrotik/11.png)
 
 12. Válasszuk ki a kitömörített `.vmdk` fájlt!
-[[/img/mikrotik/12.png]]
+![12.png](./img/mikrotik/12.png)
 
 13. Nyomjunk rá a `Customize Hardware...` gombra!
-[[/img/mikrotik/13.png]]
+![13.png](./img/mikrotik/13.png)
 
 14. Adjunk a virtuális géphez két hálózati interfészt. Az első a `vmnet8`-at, a második pedig a `vmnet1`-et használja!
-[[/img/mikrotik/14.png]]
+![14.png](./img/mikrotik/14.png)
 
 15. Zárjuk be ezt az ablakot és fejezzük be a virtuális gép létrehozását!
-[[/img/mikrotik/15.png]]
+![15.png](./img/mikrotik/15.png)
 
 16. Indítsuk el a virtuális gépet!
-[[/img/mikrotik/16.png]]
+![16.png](./img/mikrotik/16.png)
 
 </details>
 

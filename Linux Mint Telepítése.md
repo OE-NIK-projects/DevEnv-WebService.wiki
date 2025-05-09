@@ -4,35 +4,35 @@ https://linuxmint-installation-guide.readthedocs.io/en/latest/index.html
 ## 1. Linux Mint 22 telepítő letöltése
 
 Töltsük le a **Cinnamon** kiadást a [Linux Mint weboldaláról](https://www.linuxmint.com/download.php)!
-[[/img/mint/00.png]]
+![00.png](./img/mint/00.png)
 
 ## 2. VMWare Workstation 17 virtuális gép létrehozása
 
 <details><summary><b>Lépések</b></summary>
 
 1. Hozzunk létre egy új virtuális gépet és válasszuk ki a tipikus telepítési módot! Ezt megtehetjük a `File`>`New Virtual Machine...` menüponttal!
-[[/img/mint/01.png]]
+![01.png](./img/mint/01.png)
 
 2. Válasszuk ki a letöltött **iso** fájlt!
-[[/img/mint/02.png]]
+![02.png](./img/mint/02.png)
 
 3. Állítsuk be a vendég rendszer típusát `Linux`/`Ubuntu 64-bit`-re!
-[[/img/mint/03.png]]
+![03.png](./img/mint/03.png)
 
 4. Nevezzük el a virtuális gépet és válasszuk ki a telepítés helyét!
-[[/img/mint/04.png]]
+![04.png](./img/mint/04.png)
 
 5. Adjunk legalább 20 GB tárhelyet a virtuális gépnek!
-[[/img/mint/05.png]]
+![05.png](./img/mint/05.png)
 
 6. Válasszuk ki a hardware személyre szabása opciót!
-[[/img/mint/06.png]]
+![06.png](./img/mint/06.png)
 
 7. Állítsuk át a hálózati adaptert, hogy a `vmnet1`-et használja! Itt van lehetőségünk megváltoztatni a rendelkezésre álló memória mennyiségét és a processzor magok számát.
-[[/img/mint/07.png]]
+![07.png](./img/mint/07.png)
 
 8. Pipáljuk be, hogy el szeretnénk indítani a virtuális gépet a konfigurálás befejeztével!
-[[/img/mint/08.png]]
+![08.png](./img/mint/08.png)
 
 </details>
 
@@ -44,37 +44,37 @@ Töltsük le a **Cinnamon** kiadást a [Linux Mint weboldaláról](https://www.l
 <details><summary><b>Lépések</b></summary>
 
 9. Indítsuk el a telepítő programot!
-[[/img/mint/09.png]]
+![09.png](./img/mint/09.png)
 
 10. Válasszuk ki a kívánt rendszer nyelvet!
-[[/img/mint/10.png]]
+![10.png](./img/mint/10.png)
 
 11. Válasszuk ki a kívánt billentyűzet kiosztást!
-[[/img/mint/11.png]]
+![11.png](./img/mint/11.png)
 
 12. Pipáljuk be a multimédia codecek telepítését!
-[[/img/mint/12.png]]
+![12.png](./img/mint/12.png)
 
 13. Hagyjuk alapértelmezetten a telepítés típusát és inditsuk el a telepítést!
-[[/img/mint/13.png]]
+![13.png](./img/mint/13.png)
 
 14. Kattintsunk a tovább gombra!
-[[/img/mint/14.png]]
+![14.png](./img/mint/14.png)
 
 15. Válasszuk ki az időzónát!
-[[/img/mint/15.png]]
+![15.png](./img/mint/15.png)
 
 16. Hozzuk létre a felhasználói fiókot!
-[[/img/mint/16.png]]
+![16.png](./img/mint/16.png)
 
 17. Várjuk meg míg befejeződik a telepítés!
-[[/img/mint/17.png]]
+![17.png](./img/mint/17.png)
 
 18. Indítsuk újra a gépet!
-[[/img/mint/18.png]]
+![18.png](./img/mint/18.png)
 
 19. Mikor kéri, vegyük ki a telepítőt, nyissuk meg a virtuális gép beállításait és távolítsuk el a CD/DVD meghajtót!
-[[/img/mint/19.png]]
+![19.png](./img/mint/19.png)
 
 </details>
 
@@ -89,14 +89,14 @@ Nyissunk meg egy terminál ablakot és futtassuk le az alábbi parancsot!
 curl https://raw.githubusercontent.com/OE-NIK-projects/DevEnv-WebService/refs/heads/main/config/linux-client/config.sh | sh
 ```
 
-[[/img/mint/20.png]]
+![20.png](./img/mint/20.png)
 
 Adjuk meg a telepítéskor választott jelszót!
 
-[[/img/mint/21.png]]
+![21.png](./img/mint/21.png)
 
 Ha a parancs sikeresen lefutott a virtuális gép automatikusan újraindul.
 
-[[/img/mint/22.png]]
+![22.png](./img/mint/22.png)
 
 Amennyiben ez nem történik meg, ellenőrizzük, hogy virtuális gépek és hálózatok helyesen vannak-e konfigurálva, majd futtassa a paracsot újra!

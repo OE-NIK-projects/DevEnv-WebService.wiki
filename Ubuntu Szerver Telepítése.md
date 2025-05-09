@@ -11,7 +11,7 @@
 
 1. Töltsük le a legfrissebb Ubuntu Server 24.04.2 LTS `.iso` fájlt az [Ubuntu weboldaláról](https://ubuntu.com/download/server)
 
-   [[/img/ubuntu-server/01.jpg]]
+   ![01.jpg](./img/ubuntu-server/01.jpg)
 
 2. **Új Virtuális Gép Indítása**
 
@@ -21,7 +21,7 @@
 
    - A varázsló első lépésében válasszuk a **Typical (recommended)** opciót a gyorsabb beállítás érdekében. Ez a Boilerplate Kft. egyszerű infrastruktúrájához megfelelő választás.
 
-     [[/img/ubuntu-server/02.jpg]]
+     ![02.jpg](./img/ubuntu-server/02.jpg)
 
    - Kattintsunk a `Next` gombra.
 
@@ -29,7 +29,7 @@
 
    - Adjuk meg az `.iso` fájl elérési útvonalát:
 
-     [[/img/ubuntu-server/03.jpg]]
+     ![03.jpg](./img/ubuntu-server/03.jpg)
 
    - Kattintsunk a `Next` gombra.
 
@@ -37,7 +37,7 @@
    - **Location**: `C:\Users\User\Documents\Virtual Machines\UbuntuServer` (vagy más, általunk választott hely).
    - A helyszín később módosítható az `Edit > Preferences` menüben, ha szükséges.
 
-     [[/img/ubuntu-server/04.jpg]]
+     ![04.jpg](./img/ubuntu-server/04.jpg)
 
    - Kattintsunk a `Next` gombra.
 
@@ -48,7 +48,7 @@
    - **Maximum disk size (GB)**: `50 GB` (a Boilerplate Kft. szerverének elegendő, figyelembe véve a GitLab és Docker konténerek tárhelyigényét).
    - **Disk allocation**: Válasszuk a **Split virtual disk into multiple files** opciót. Ez megkönnyíti a virtuális gép mozgatását, bár nagy lemezek esetén kissé csökkentheti a teljesítményt.
 
-     [[/img/ubuntu-server/05.jpg]]
+     ![05.jpg](./img/ubuntu-server/05.jpg)
 
    - Kattintsunk a `Next` gombra.
 
@@ -65,7 +65,7 @@
    - **Network Adapter**: `Custom (VMnet8)`
    - **Other Devices**: 2 CPU cores, CD/DVD, USB Controller, Sound Card
 
-     [[/img/ubuntu-server/06.jpg]]
+     ![06.jpg](./img/ubuntu-server/06.jpg)
 
    Ha szükséges, kattintsunk a **Customize Hardware...** gombra a részletes konfigurációhoz, különben ugorjunk a **7. lépésre**.
 
@@ -75,10 +75,10 @@
 
 ## 2. Virtuális Gép Hardverkonfigurációja
 
-> A virtuális gép a következőkkel is elfut:  
-> 1-4 mag  
-> 2-4 GB memória  
-> 20-50 GB tárhely  
+> A virtuális gép a következőkkel is elfut:
+> 1-4 mag
+> 2-4 GB memória
+> 20-50 GB tárhely
 > Viszont a dokumentációban az ajánlott maximális mennyiség szerepel.
 
 A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a következőképpen kell konfigurálni a **"Customize Hardware"** ablakban:
@@ -88,7 +88,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
    - **Memory for this virtual machine**: `4096 MB` (4 GB). Ez elegendő az Ubuntu Server 24 LTS, a Docker konténerek (GitLab, Nginx, webszolgáltatások) és a kis fejlesztőcsapat igényeinek kielégítésére.
    - A VMware ajánlása szerint a memória ne lépje túl a hoszt gép kapacitásának felét, hogy elkerüljük a teljesítményproblémákat.
 
-     [[/img/ubuntu-server/07.jpg]]
+     ![07.jpg](./img/ubuntu-server/07.jpg)
 
 2. **Processzor Beállítása**
 
@@ -97,7 +97,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
    - **Total processor cores**: `4`
    - **Virtualization Engine**: Amennyiben szükséges jelöljük be a **"Virtualize Intel VT-x/EPT or AMD-V/RVI"** opciót a jobb teljesítmény érdekében. Ez lehetővé teszi a virtualizált környezetben futó Docker konténerek hatékonyabb kezelését.
 
-     [[/img/ubuntu-server/08.jpg]]
+     ![08.jpg](./img/ubuntu-server/08.jpg)
 
 3. **Hálózati Adapter Beállítása**
 
@@ -105,14 +105,14 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
    - **VMnet**: `VMnet8 (NAT)`
    - Ez biztosítja, hogy a virtuális gép a MikroTik router által forgalomirányított belső hálózaton keresztül kommunikáljon `(192.168.11.0/24)`, és `NAT`-on keresztül férjen hozzá az internethez.
 
-     [[/img/ubuntu-server/09.jpg]]
+     ![09.jpg](./img/ubuntu-server/09.jpg)
 
    - Kattintsunk a `Close` gombra.
 
 4. **Beállítások Mentése**
    A konfiguráció befejezése után kattintsunk a `Finish` gombra a **"Ready to Create Virtual Machine"** ablakban.
 
-   [[/img/ubuntu-server/10.jpg]]
+   ![10.jpg](./img/ubuntu-server/10.jpg)
 
 ## 3. Ubuntu Server 24 LTS telepítési folyamata VMWare-be
 
@@ -124,7 +124,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
 
    - Nyomjuk meg az **Enter** billentyűt a kiválasztott opció elindításához.
 
-     [[/img/ubuntu-server/11.jpg]]
+     ![11.jpg](./img/ubuntu-server/11.jpg)
 
 2. **Nyelv Beállítása**
 
@@ -134,7 +134,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
    - Válasszuk az **English** (Angol) nyelvet.
    - Nyomjuk meg az **Enter** billentyűt.
 
-     [[/img/ubuntu-server/12.jpg]]
+     ![12.jpg](./img/ubuntu-server/12.jpg)
 
 3. **Billentyűzetkiosztás Beállítása**
 
@@ -144,7 +144,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
    - **Variant**: Válasszuk az **English (US)** opciót.
    - Kattintsunk a **Done** gombra.
 
-     [[/img/ubuntu-server/13.jpg]]
+     ![13.jpg](./img/ubuntu-server/13.jpg)
 
 4. **Telepítési Típus Választása**
 
@@ -157,7 +157,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
    - Az **Additional options** alatt az **Search for third-party drivers** opció opcionális.
    - Kattintsunk a **Done** gombra.
 
-     [[/img/ubuntu-server/14.jpg]]
+     ![14.jpg](./img/ubuntu-server/14.jpg)
 
 5. **Hálózati Konfiguráció - Interfész Kiválasztása**
 
@@ -166,7 +166,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
    - Válasszuk ki az **ens33** interfészt a listából.
    - Kattintsunk a jobb oldali nyílra (**>**) az IPv4 konfiguráció szerkesztéséhez.
 
-     [[/img/ubuntu-server/15.jpg]]
+     ![15.jpg](./img/ubuntu-server/15.jpg)
 
 6. **IPv4 Konfiguráció - Statikus Beállítás**
 
@@ -174,7 +174,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
 
    - **IPv4 Method**: Válasszuk a **Manual** opciót.
 
-     [[/img/ubuntu-server/16.jpg]]
+     ![16.jpg](./img/ubuntu-server/16.jpg)
 
    - **Subnet**: `192.168.11.0/24`
    - **Address**: `192.168.11.11`
@@ -183,13 +183,13 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
    - Hagyjuk üresen a **Search domains** mezőt.
    - Kattintsunk a **Save** gombra.
 
-     [[/img/ubuntu-server/17.jpg]]
+     ![17.jpg](./img/ubuntu-server/17.jpg)
 
 7. **Hálózati Konfiguráció - Visszaigazolás**
 
    Ellenőrizzük a hálózati beállításokat, majd kattintsunk a **Done** gombra a folytatáshoz.
 
-   [[/img/ubuntu-server/18.jpg]]
+   ![18.jpg](./img/ubuntu-server/18.jpg)
 
 8. **Proxy Beállítása (Opcionális)**
 
@@ -198,7 +198,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
    - Ha nincs proxy, hagyjuk üresen a **Proxy address** mezőt.
    - Kattintsunk a **Done** gombra a folytatáshoz.
 
-     [[/img/ubuntu-server/19.jpg]]
+     ![19.jpg](./img/ubuntu-server/19.jpg)
 
 9. **Ubuntu Archívum Mirror Beállítása (Opcionális)**
 
@@ -207,7 +207,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
    - Ha alternatív tükrörre van szükségünk, akkor azt addjuk meg a **Mirror address** mezőben (pl. `http://archive.ubuntu.com/ubuntu/`).
    - A rendszer ellenőrzi a tükröt, ha sikeres, kattintsunk a **Done** gombra a folytatáshoz.
 
-     [[/img/ubuntu-server/20.jpg]]
+     ![20.jpg](./img/ubuntu-server/20.jpg)
 
 10. **Tároló Konfiguráció - Alapértelmezett Beállítások**
 
@@ -220,7 +220,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
     - Az **Encrypt the LVM group with LUKS** opciót hagyjuk kikapcsolva, mivel a projekt nem igényel titkosítást.
     - Kattintsunk a **Done** gombra a folytatáshoz.
 
-      [[/img/ubuntu-server/21.jpg]]
+      ![21.jpg](./img/ubuntu-server/21.jpg)
 
 11. **Tároló Konfiguráció - Logikai Kötet Kiválasztása**
 
@@ -229,7 +229,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
     - Válasszuk ki az `ubuntu-lv` kötetet, majd nyomjuk meg az `Enter` gombot.
     - Válasszuk ki az `Edit` gombot, majd nyomjuk meg az `Enter` gombot.
 
-      [[/img/ubuntu-server/22.jpg]]
+      ![22.jpg](./img/ubuntu-server/22.jpg)
 
 12. **Tároló Konfiguráció - Logikai Kötet Szerkesztése**
 
@@ -241,7 +241,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
     - **Mount**: `/` (gyökérkönyvtár).
     - Kattintsunk a **Save** gombra a mentéshez.
 
-      [[/img/ubuntu-server/23.jpg]]
+      ![23.jpg](./img/ubuntu-server/23.jpg)
 
 13. **Tároló Konfiguráció - Összegzés**
 
@@ -255,7 +255,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
       - `/dev/sda`: Helyi lemez, `50.000G` méretű, felosztva a `/boot` és `LVM` partíciókra.
     - Kattintsunk a **Done** gombra a folytatáshoz.
 
-      [[/img/ubuntu-server/24.jpg]]
+      ![24.jpg](./img/ubuntu-server/24.jpg)
 
 14. **Tároló Konfiguráció - Destruktív Művelet Megerősítése**
 
@@ -264,7 +264,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
     - Olvassuk el a figyelmeztetést: a folytatással a lemez formázása megkezdődik, és az adatok elvesznek.
     - Kattintsunk a **Continue** gombra a folytatáshoz.
 
-      [[/img/ubuntu-server/25.jpg]]
+      ![25.jpg](./img/ubuntu-server/25.jpg)
 
 15. **Felhasználói Profil Beállítása**
 
@@ -277,7 +277,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
     - **Confirm your password**: Ismételjük meg a jelszót a megerősítéshez.
     - Kattintsunk a **Done** gombra a folytatáshoz.
 
-      [[/img/ubuntu-server/26.jpg]]
+      ![26.jpg](./img/ubuntu-server/26.jpg)
 
 16. **Ubuntu Pro Frissítési Beállítások**
 
@@ -286,7 +286,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
     - Válasszuk a **Skip for now** opciót, mivel a Boilerplate Kft. projektjében nincs szükség Ubuntu Pro előfizetésre.
     - Kattintsunk a **Continue** gombra a folytatáshoz.
 
-      [[/img/ubuntu-server/27.jpg]]
+      ![27.jpg](./img/ubuntu-server/27.jpg)
 
 17. **SSH Beállítások Konfigurálása**
 
@@ -296,7 +296,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
     - Az **Import SSH key** lépést kihagyhatjuk, később egy szkript segítségével feltöltjük a kulcsunkat.
     - Kattintsunk a **Done** gombra a folytatáshoz.
 
-      [[/img/ubuntu-server/28.jpg]]
+      ![28.jpg](./img/ubuntu-server/28.jpg)
 
 18. **Szerver Snap-ek Kiválasztása**
 
@@ -307,7 +307,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
     - A többi snap (pl. `microk8s`, `nextcloud`, `kata-containers`) nem szükséges, így ezeket hagyjuk ki.
     - Kattintsunk a **Done** gombra a folytatáshoz.
 
-      [[/img/ubuntu-server/29.jpg]]
+      ![29.jpg](./img/ubuntu-server/29.jpg)
 
 19. **Telepítés Befejezése és Újraindítás**
 
@@ -317,7 +317,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
     - Várjuk meg, amíg a telepítés teljesen befejeződik.
     - Kattintsunk a **Reboot Now** gombra a rendszer újraindításához.
 
-      [[/img/ubuntu-server/30.jpg]]
+      ![30.jpg](./img/ubuntu-server/30.jpg)
 
 20. **ISO Lecsatlakoztatása**
 
@@ -327,13 +327,13 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
 
     - A képernyőn a következő üzenet látható: **[FAILED] Failed unmounting cdrom.mount - /cdrom**.
 
-      [[/img/ubuntu-server/31.jpg]]
+      ![31.jpg](./img/ubuntu-server/31.jpg)
 
     Távolítsuk el a virtuális gépen a telepítési ISO-t
 
     - VMware Workstation jobb alsó sarkában jobb klikk a `CD/DVD`-re, majd nyomjunk rá a `Disconnect` gombra.
 
-      [[/img/ubuntu-server/32.jpg]]
+      ![32.jpg](./img/ubuntu-server/32.jpg)
 
     - Nyomjuk meg az **Enter** billentyűt a folytatáshoz.
 
@@ -345,7 +345,7 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
     - A képernyőn megjelenik az SSH host fingerprint és kulcsok listája (pl. `ECDSA`, `ED25519`, `RSA`).
     - Várjuk meg, amíg a rendszer teljesen elindul.
 
-      [[/img/ubuntu-server/33.jpg]]
+      ![33.jpg](./img/ubuntu-server/33.jpg)
 
 </details>
 
@@ -403,18 +403,18 @@ $EnvVars = @{
 
 <details><summary><b>Példa kimenet<b></summary>
 
-[[/img/ubuntu-server/34.jpg]]
-[[/img/ubuntu-server/35.jpg]]
-[[/img/ubuntu-server/36.jpg]]
-[[/img/ubuntu-server/37.jpg]]
-[[/img/ubuntu-server/38.jpg]]
-[[/img/ubuntu-server/39.jpg]]
-[[/img/ubuntu-server/40.jpg]]
-[[/img/ubuntu-server/41.jpg]]
-[[/img/ubuntu-server/42.jpg]]
-[[/img/ubuntu-server/43.jpg]]
-[[/img/ubuntu-server/44.jpg]]
-[[/img/ubuntu-server/45.jpg]]
-[[/img/ubuntu-server/46.jpg]]
+![34.jpg](./img/ubuntu-server/34.jpg)
+![35.jpg](./img/ubuntu-server/35.jpg)
+![36.jpg](./img/ubuntu-server/36.jpg)
+![37.jpg](./img/ubuntu-server/37.jpg)
+![38.jpg](./img/ubuntu-server/38.jpg)
+![39.jpg](./img/ubuntu-server/39.jpg)
+![40.jpg](./img/ubuntu-server/40.jpg)
+![41.jpg](./img/ubuntu-server/41.jpg)
+![42.jpg](./img/ubuntu-server/42.jpg)
+![43.jpg](./img/ubuntu-server/43.jpg)
+![44.jpg](./img/ubuntu-server/44.jpg)
+![45.jpg](./img/ubuntu-server/45.jpg)
+![46.jpg](./img/ubuntu-server/46.jpg)
 
 </details>
