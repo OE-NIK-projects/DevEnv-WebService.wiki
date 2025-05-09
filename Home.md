@@ -68,7 +68,8 @@ A virtuális hálózatok beállításának menete megtekinthető [**itt**](Virtu
 
 ### Ubuntu szerver
 
-- [**Specifikáció**](Ubuntu-Szerver)
+- [**Specifikáció**](Ubuntu-Szerver-Specifikációja)
+- [**Konfiguráció**](Ubuntu-Szerver-Konfigurációja)
 - [**Telepítés**](Ubuntu-Szerver-Telepítése)
 - [**Tesztelés**](Ubuntu-Szolgáltatások-Tesztelése)
 
@@ -79,5 +80,5 @@ A virtuális hálózatok beállításának menete megtekinthető [**itt**](Virtu
 
 ### Windows kliens
 
+- [**Összefoglaló**](Windows-11-Pro)
 - [**Telepítés**](Windows-11-Pro-Telepítése)
-- [**Tesztelés**] TODO
