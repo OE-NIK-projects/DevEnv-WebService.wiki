@@ -21,3 +21,5 @@ Microsoft online fiók
 | Postman.Postman            | Postman            | API tesztelő eszköz         |
 | Docker.DockerDesktop       | Docker Desktop     | Konténerizációs platform    |
 | -                          | WSL2               | Windows alrendszer Linuxhoz |
+
+A kliens konfigurációját a [távoli szkriptünk](../tree/main/scripts/client) végzi el.
