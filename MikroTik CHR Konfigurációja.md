@@ -43,8 +43,9 @@ A router DNS szervere a Google **8.8.8.8** DNS szerverét használja és statiku
 | Név                    | Típus | Cél             |
 | ---------------------- | ----- | --------------- |
 | boilerplate.lan        | A     | 192.168.11.11   |
-| gitlab.boilerplate.lan | CNAME | boilerplate.lan |
+| git.boilerplate.lan    | CNAME | boilerplate.lan |
 | web.boilerplate.lan    | CNAME | boilerplate.lan |
+| webmin.boilerplate.lan | CNAME | boilerplate.lan |
 
 ## DHCP
 
