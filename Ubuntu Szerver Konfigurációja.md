@@ -34,6 +34,7 @@
 | Szolgáltatás | Aldomain                 |
 | ------------ | ------------------------ |
 | webapp       | `boilerplate.lan`        |
+| webapp       | `web.boilerplate.lan`    |
 | gitea        | `git.boilerplate.lan`    |
 | webmin       | `webmin.boilerplate.lan` |
 
