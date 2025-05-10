@@ -86,7 +86,7 @@ Töltsük le a **Cinnamon** kiadást a [Linux Mint weboldaláról](https://www.l
 Nyissunk meg egy terminál ablakot és futtassuk le az alábbi parancsot!
 
 ```
-curl https://raw.githubusercontent.com/OE-NIK-projects/DevEnv-WebService/refs/heads/main/config/linux-client/config.sh | sh
+curl https://raw.githubusercontent.com/OE-NIK-projects/DevEnv-WebService/refs/heads/main/config/linux-client/config.sh | bash
 ```
 
 ![20.png](./img/mint/20.png)
