@@ -39,3 +39,5 @@
 [**Ubuntu Szolgáltatások Tesztelése**](Ubuntu-Szolgáltatások-Tesztelése)
 
 [**Linux Mint Tesztelése**](Linux-Mint-Tesztelése)
+
+[**Windows 11 Pro Tesztelése**](Windows-11-Pro-Tesztelése)

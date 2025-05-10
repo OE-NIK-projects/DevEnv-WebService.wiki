@@ -83,3 +83,4 @@ A virtuális hálózatok beállításának menete megtekinthető [**itt**](Virtu
 
 - [**Összefoglaló**](Windows-11-Pro)
 - [**Telepítés**](Windows-11-Pro-Telepítése)
+- [**Tesztelés**](Windows-11-Pro-Tesztelése)
