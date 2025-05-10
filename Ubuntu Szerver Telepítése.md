@@ -47,7 +47,7 @@
 
    Állítsuk be a virtuális gép merevlemezének kapacitását:
 
-   - **Maximum disk size (GB)**: `50 GB` (a Boilerplate Kft. szerverének elegendő, figyelembe véve a GitLab és Docker konténerek tárhelyigényét).
+   - **Maximum disk size (GB)**: `50 GB` (a Boilerplate Kft. szerverének elegendő, figyelembe véve a Gitea és Docker konténerek tárhelyigényét).
    - **Disk allocation**: Válasszuk a **Split virtual disk into multiple files** opciót. Ez megkönnyíti a virtuális gép mozgatását, bár nagy lemezek esetén kissé csökkentheti a teljesítményt.
 
      ![05.jpg](./img/ubuntu-server/05.jpg)
@@ -77,17 +77,17 @@
 
 ## 2. Virtuális Gép Hardverkonfigurációja
 
-> A virtuális gép a következőkkel is elfut:
-> 1-4 mag
-> 2-4 GB memória
-> 20-50 GB tárhely
+> A virtuális gép a következőkkel is elfut:\
+> 1-4 mag\
+> 2-4 GB memória\
+> 20-50 GB tárhely\
 > Viszont a dokumentációban az ajánlott maximális mennyiség szerepel.
 
 A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a következőképpen kell konfigurálni a **"Customize Hardware"** ablakban:
 
 1. **Memória Beállítása**
 
-   - **Memory for this virtual machine**: `4096 MB` (4 GB). Ez elegendő az Ubuntu Server 24 LTS, a Docker konténerek (GitLab, Nginx, webszolgáltatások) és a kis fejlesztőcsapat igényeinek kielégítésére.
+   - **Memory for this virtual machine**: `4096 MB` (4 GB). Ez elegendő az Ubuntu Server 24 LTS, a Docker konténerek (Gitea, Nginx, webszolgáltatások) és a kis fejlesztőcsapat igényeinek kielégítésére.
    - A VMware ajánlása szerint a memória ne lépje túl a hoszt gép kapacitásának felét, hogy elkerüljük a teljesítményproblémákat.
 
      ![07.jpg](./img/ubuntu-server/07.jpg)
@@ -150,8 +150,6 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
 
 4. **Telepítési Típus Választása**
 
-   > Amennyiben a [MikroTik CHR](./MikroTik-CHR-Telepítése) telepítése és tesztelése sikeres, illetve az Ubuntu Server megkapta a megfelelő IP-címet (192.168.11.11) hagyjuk **DHCPv4**-en az interfészt és lépjünk tovább a 7. ponthoz.
-
    Válasszuk ki a telepítési típust:
 
    - Jelöljük be az **Ubuntu Server** opciót a teljes szervertelepítéshez.
@@ -162,6 +160,8 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
      ![14.jpg](./img/ubuntu-server/14.jpg)
 
 5. **Hálózati Konfiguráció - Interfész Kiválasztása**
+
+   > Amennyiben a [MikroTik CHR](./MikroTik-CHR-Telepítése) telepítése és tesztelése sikeres, illetve az Ubuntu Server megkapta a megfelelő IP-címet (192.168.11.11) hagyjuk **DHCPv4**-en az interfészt és lépjünk tovább a 7. ponthoz.
 
    Konfiguráljuk a hálózati beállításokat:
 
@@ -356,14 +356,34 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
 > [!NOTE]
 > A `values.ps1`-ben lévő változókról bővebben: [Ubuntu Szolgáltatások Szkriptjei](./Ubuntu-Szolgáltatások-Szkriptjei)
 
-**Példa konfiguráció**
+<details><summary><b>Példa konfiguráció<b></summary>
 
 ```ps1
-$Domains = @{
-    Gitea = "git.boilerplate.lan"
-    WebApp = "boilerplate.lan"
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'Debug')]
+$Debug = @{
+    EnableJsonBodyLogging      = $false
+    EnableNginxConfFileLogging = $false
+    EnableDotEnvFileLogging    = $false
 }
 
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'Domains')]
+$Domains = @{
+    Gitea  = "git.boilerplate.lan"
+    WebApp = "boilerplate.lan"
+    Webmin = "webmin.boilerplate.lan"
+}
+
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'Config')]
+$Config = @{
+    RemoteUser   = $null
+    RemoteHost   = $null
+    HomeDir      = $env:HOME ?? $env:USERPROFILE
+    SSHKeySize   = 4096
+    DockerDir    = "~/docker"
+    ServerDomain = $Domains.WebApp
+}
+
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'EnvVars')]
 $EnvVars = @{
     #Gitea
     GITEA_CONTAINER_NAME                 = "gitea"
@@ -389,8 +409,191 @@ $EnvVars = @{
     WEBAPP_PORT                          = "80"
     WEBAPP_DOMAIN                        = $Domains.WebApp
     WEBAPP_DEVMODE                       = "false"
+    #Webmin
+    WEBMIN_DOMAIN                        = $Domains.Webmin
+    WEBMIN_PORT                          = "10000"
 }
+
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'Api')]
+$Api = @{
+    BaseUrl = "$($EnvVars.GITEA__server__ROOT_URL)/api/v1"
+}
+
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'TimeoutInSeconds')]
+$TimeoutInSeconds = 5
+
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'Admins')]
+$Admins = @(
+    @{ 
+        Username = "admin";
+        Email    = "admin@boilerplate.lan";
+        Password = "admin";
+    }
+)
+
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'Users')]
+$Users = @(
+    @{ 
+        Full_Name = "Mező György";
+        Username  = "mezo.gyorgy";
+        Email     = "mezo.gyorgy@boilerplate.lan";
+        Password  = "Password1!";
+    }
+    @{ 
+        Full_Name = "Tóth Laci";
+        Username  = "toth.laci";
+        Email     = "toth.laci@boilerplate.lan";
+        Password  = "Password1!";
+    }
+    @{ 
+        Full_Name = "Gábor Roland";
+        Username  = "gabi.roli";
+        Email     = "gabi.roli@boilerplate.lan";
+        Password  = "Password1!";
+    }
+    @{ 
+        Full_Name = "Jungle Diff";
+        Username  = "jungle.diff";
+        Email     = "jungle.diff@boilerplate.lan";
+        Password  = "Password1!";
+    }
+    @{
+        Full_Name = "Demeter Attila"
+        Username  = "demeter.attila";
+        Email     = "demeter.attila@boilerplate.lan";
+        Password  = "Password1!";
+    }
+    @{ 
+        Full_Name = "Benji Coleman";
+        Username  = "benji.coleman";
+        Email     = "benji.coleman@boilerplate.lan";
+        Password  = "Password1!";
+    }
+)
+
+#Groups
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'Organizations')]
+$Organizations = @(
+    @{
+        Username                      = "Frontend";
+        Description                   = "Frontendesek";
+        Repo_admin_change_team_access = $true;
+    }
+    @{
+        Username                      = "Backend";
+        Description                   = "Backendesek";
+        Repo_admin_change_team_access = $true;
+    }
+)
+
+#Roles
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'Teams')]
+$Teams = @(
+    @{
+        name                      = "developer"
+        description               = "Developers with write access to code and pull requests"
+        can_create_org_repo       = $true
+        includes_all_repositories = $true
+        permission                = "write"
+        units                     = @(
+            "repo.actions",
+            "repo.code",
+            "repo.issues",
+            "repo.ext_issues",
+            "repo.wiki",
+            "repo.ext_wiki",
+            "repo.pulls",
+            "repo.releases",
+            "repo.projects",
+            "repo.ext_wiki"
+        )
+        units_map                 = @{
+            "repo.actions"    = "write"
+            "repo.packages"   = "write"
+            "repo.code"       = "write"
+            "repo.issues"     = "write"
+            "repo.ext_issues" = "none"
+            "repo.wiki"       = "write"
+            "repo.pulls"      = "write"
+            "repo.releases"   = "write"
+            "repo.projects"   = "write"
+            "repo.ext_wiki"   = "none"
+        }
+    }
+    @{
+        name                      = "reporter"
+        description               = "Reporters with read access and issue reporting capabilities"
+        can_create_org_repo       = $false
+        includes_all_repositories = $true
+        permission                = "read"
+        units                     = @(
+            "repo.actions",
+            "repo.code",
+            "repo.issues",
+            "repo.ext_issues",
+            "repo.wiki",
+            "repo.ext_wiki",
+            "repo.pulls",
+            "repo.releases",
+            "repo.projects",
+            "repo.ext_wiki"
+        )
+        units_map                 = @{
+            "repo.actions"    = "none"
+            "repo.packages"   = "none"
+            "repo.code"       = "read"
+            "repo.issues"     = "write"
+            "repo.ext_issues" = "none"
+            "repo.wiki"       = "read"
+            "repo.pulls"      = "read"
+            "repo.releases"   = "read"
+            "repo.projects"   = "read"
+            "repo.ext_wiki"   = "none"
+        }
+    }
+)
+
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'TeamAssignments')]
+$TeamAssignments = @{
+    "Frontend" = @{
+        "Owners"    = @("benji.coleman")
+        "developer" = @("mezo.gyorgy", "toth.laci")
+        "reporter"  = @("jungle.diff")
+    }
+    "Backend"  = @{
+        "Owners"    = @("benji.coleman")
+        "developer" = @("gabi.roli", "demeter.attila")
+        "reporter"  = @("jungle.diff")
+    }
+}
+
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'Repositories')]
+$Repositories = @(
+    @{
+        OrganizationUsername = "Frontend"
+        Name                 = "Frontend-Repo"
+        Description          = "Main repository for Frontend"
+        Private              = $false
+        AutoInit             = $true
+        Gitignore            = "Node,VisualStudioCode,VisualStudio,JetBrains,Linux,macOS,Windows"
+        License              = "MIT"
+        Readme               = "Default"
+    }
+    @{
+        OrganizationUsername = "Backend"
+        Name                 = "Backend-Repo"
+        Description          = "Main repository for Backend"
+        Private              = $false
+        AutoInit             = $true
+        Gitignore            = "Node,VisualStudioCode,VisualStudio,JetBrains,Linux,macOS,Windows"
+        License              = "MIT"
+        Readme               = "Default"
+    }
+)
 ```
+
+</details>
+
 
 ## 3. A [Deploy-Gitea.ps1](../blob/main/scripts/server/Deploy-Gitea.ps1) szkript futtatása
 
