@@ -37,3 +37,5 @@
 [**MikroTik Forgalomirányító Szolgáltatások Tesztelése**](MikroTik-CHR-Tesztelése)
 
 [**Ubuntu Szolgáltatások Tesztelése**](Ubuntu-Szolgáltatások-Tesztelése)
+
+[**Linux Mint Tesztelése**](Linux-Mint-Tesztelése)

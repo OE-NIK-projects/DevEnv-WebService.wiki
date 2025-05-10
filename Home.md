@@ -8,7 +8,7 @@
 Ez a rendszer terv a Boilerplate Kft. néhány fős szoftverfejlesztő vállalat számára készült.
 A vállalat jelenleg nagyban függ külső szolgáltatóktól és saját belső rendszert szeretne.
 A verzió kezelő rendszert és a weboldalt saját maga akarja szolgáltatni.
-Ezek mellet egyszerűbbé és biztonságosabbá szeretné tenni a tavoli munkát.
+Ezek mellet egyszerűbbé és biztonságosabbá szeretné tenni a távoli munkát.
 
 # Tervezés
 
@@ -77,6 +77,7 @@ A virtuális hálózatok beállításának menete megtekinthető [**itt**](Virtu
 
 - [**Összefoglaló**](Linux-Mint)
 - [**Telepítés**](Linux-Mint-Telepítése)
+- [**Tesztelés**](Linux-Mint-Tesztelése)
 
 ### Windows kliens
 
