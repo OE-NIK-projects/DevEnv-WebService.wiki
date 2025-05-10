@@ -8,9 +8,9 @@
 
 ## Interfészek
 
-| Név   | Cím           | CIDR |          |
-| ----- | ------------- | ---- | -------- |
-| ens33 | 192.168.11.11 | /24  | Statikus |
+| Név   | Cím           | CIDR | MAC               | Típus                           |
+| ----- | ------------- | ---- | ----------------- | ------------------------------- |
+| ens33 | 192.168.11.11 | /24  | 00:00:00:00:11:11 | DHCP foglalás (statikus bérlet) |
 
 ## Szolgáltatások
 
@@ -40,9 +40,9 @@
 
 ## Docker konténerek
 
-A szolgáltatások a [docker-compose.yml](../blob/main/scripts/server/docker-compose.yml) fájlban vannak összefoglalva
+A szolgáltatások a [docker-compose.yml](../blob/main/scripts/server/docker-compose.yml) fájlban vannak összefoglalva.
 
-Docker Compose fájl [dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei.md)
+Docker Compose fájl [dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei.md).
 
 | Név    | Image                                                                                                             | Konténer neve | Portok  | Környezeti változók                                  | Függőségek        |
 | ------ | ----------------------------------------------------------------------------------------------------------------- | ------------- | ------- | ---------------------------------------------------- | ----------------- |
