@@ -14,7 +14,7 @@
 
 [**Linux Mint Telepítése**](Linux-Mint-Telepítése)
 
-[**Windows 11 Telepítése**](Windows-11-Pro-Telepítése)
+[**Windows 11 Pro Telepítése**](Windows-11-Pro-Telepítése)
 
 ### Specifikációk és Konfigurációk
 
@@ -30,7 +30,7 @@
 
 [**Linux Mint Összefoglalója**](Linux-Mint)
 
-[**Windows 11 Összefoglalója**](Windows-11-Pro)
+[**Windows 11 Pro Összefoglalója**](Windows-11-Pro)
 
 ### Tesztek és Eredményeik
 

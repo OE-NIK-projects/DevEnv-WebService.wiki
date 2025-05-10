@@ -3,7 +3,9 @@
 - [OpenSSH](https://www.openssh.com/)
 - [PowerShell 7+](https://github.com/PowerShell/PowerShell/)
 - VMWare Workstation
-- [MikroTik CHR](./MikroTik-CHR-Telepítése) sikeres telepítése és tesztelése
+
+> [!IMPORTANT]
+> A [**forgalomirányító sikeres telepítése**](MikroTik-CHR-Telepítése) szükséges a továbbiakhoz!
 
 ## 1. Ubuntu Server 24 LTS VMWare-be
 

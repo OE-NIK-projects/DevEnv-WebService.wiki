@@ -2,9 +2,9 @@
 
 ## Alap felhasználó
 
-| Név    | Jelszó | Csoportok    |
-| ------ | ------ | ------------ |
-| ubuntu | ubuntu | sudo, docker |
+| Név    | Jelszó     | Csoportok    |
+| ------ | ---------- | ------------ |
+| ubuntu | Password1! | sudo, docker |
 
 ## Interfészek
 
