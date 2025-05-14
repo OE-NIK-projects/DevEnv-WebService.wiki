@@ -75,12 +75,14 @@ A biztonsági mentés naponta, 00:00-kor hajtódik végre Systemd szolgáltatás
 
 Biztonsági mentés [dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei.md)
 
-| Fájl                                                                                              | Elérési útvonal                 | Leírás                                                       |
-| ------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------ |
-| gitea-dump-\*.zip                                                                                 | ~/services/gitea-backups        | Gitea beépített dump parancsával létrejött biztonsági mentés |
-| gitea-backup.log                                                                                  | ~/services/gitea-backups        | Biztonsági mentés közben bővülő naplófájl                    |
-| [gitea-backup.ps1](../blob/main/scripts/server/gitea-scripts/backup/gitea-backup.ps1)             | ~/services/gitea-scripts/backup | Biztonsági mentést végrehajtó szkript                        |
-| [enable-auto-backup.ps1](../blob/main/scripts/server/gitea-scripts/backup/enable-auto-backup.ps1) | ~/services/gitea-scripts/backup | Biztonsági mentést konfiguráló szkript                       |
+| Fájl                                                                                                  | Elérési útvonal                 | Leírás                                                       |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------ |
+| gitea-dump-\*.zip                                                                                     | ~/services/gitea-backups        | Gitea beépített dump parancsával létrejött biztonsági mentés |
+| gitea-backup.log                                                                                      | ~/services/gitea-backups        | Biztonsági mentés közben bővülő naplófájl                    |
+| [gitea-backup.ps1](../blob/main/scripts/server/gitea-scripts/backup/gitea-backup.ps1)                 | ~/services/gitea-scripts/backup | Biztonsági mentést végrehajtó szkript                        |
+| [enable-auto-backup.ps1](../blob/main/scripts/server/gitea-scripts/backup/enable-auto-backup.ps1)     | ~/services/gitea-scripts/backup | Biztonsági mentést konfiguráló szkript                       |
+| [enable-webapp-backup.ps1](../blob/main/scripts/server/gitea-scripts/backup/enable-webapp-backup.ps1) | ~/services/gitea-scripts/backup | Weblap adatainak biztonsági mentését konfiguráló szkript     |
+| *.json                                                                                                | ~/services/webapp-backups       | Weblap adatainak biztonsági mentései                         |
 
 ## Szkriptek
 
