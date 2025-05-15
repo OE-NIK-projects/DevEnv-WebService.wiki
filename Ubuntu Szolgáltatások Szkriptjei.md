@@ -436,3 +436,38 @@ Ez a dokumentáció röviden összefoglalja a Gitea, WebApp, Nginx Reverse Proxy
 - **Kapcsolat más szkriptekkel**:
   - Az `enable-auto-backup.ps1` szkript által ütemezve fut.
   - A `docker-compose.yml` fájlt használja a Gitea konténer eléréséhez.
+
+## 19. **[enable-webapp-backup.ps1](../blob/main/scripts/server/gitea-scripts/backup/enable-webapp-backup.ps1)**
+
+- **Cél**: Automatikus adatmentés beállítása a weblap számára egy systemd időzítő által meghívott szolgáltatás segítségével.
+- **Főbb lépések**:
+  - **Bash szkript lérehozása**:
+    - Létrehozza a `webapp-backup.sh` szkriptet ugyan abban mappában ahol ez a szkript is találhatő.
+      - A szkript feladata biztosnági mentést készíte a weblap adatiról a `/home/ubuntu/services/webapp-backups` mappába.
+  - **Systemd service létrehozása**:
+    - Létrehozza a `webapp-backup.service` systemd szolgáltatást, amely:
+      - Az `ubuntu` felhasználóként fut.
+      - Lefuttatja a létrehozott `webapp-backup.sh` bash szkriptet.
+      - A futtatás végeztével leáll.
+  - **Systemd timer létrehozása**:
+    - Létrehozza a `webapp-backup.timer` systemd időzítőt, amely:
+      - A hálózati kapcsolat felállása után indul.
+      - Minden nap egyszer fut le, a legelső lehetséges alkalommal.
+      - Futásakor elindítja a `webapp-backup.service` systemd szolgáltatásat.
+  - **Systemd timer**:
+    - Újratölti a systemd szolgáltatásokat a `systemctl daemon-reload` paracsal.
+    - Engedélyezi és elindítja a `webapp-backup.timer`-t a `systemctl enable --now webapp-backup.timer` parancsal.
+- **Kapcsolat más szkriptekkel**:
+  - Meghívja `write-message.ps1` szkriptet a logoló funció importálásához.
+
+## 20. **[repos/setup.ps1](../blob/main/scripts/server/gitea-scripts/repos/setup.ps1)**
+
+- **Cél**: A Gitea repo-k felállítása és issue-k létrehozása.
+- **Főbb lépések**:
+  - Repo fájlok létrehozása
+  - Branch-ek létrehozása
+  - Commit-ok létrehozása
+  - Repok feltöltése
+  - Issue-k lérehozása
+- **Kapcsolat más szkriptekkel**:
+  - Importálja az `imports.psm1` modult ami meghívja `values.ps1` és `write-message.ps1` szkripteket.
