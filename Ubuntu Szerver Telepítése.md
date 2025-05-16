@@ -64,7 +64,7 @@
    - **Operating System**: `Ubuntu 64-bit`
    - **Hard Disk**: `50 GB, Split`
    - **Memory**: `4096 MB`
-   - **Network Adapter**: `Custom (VMnet8)`
+   - **Network Adapter**: `Custom (VMnet1)`
    - **Other Devices**: 2 CPU cores, CD/DVD, USB Controller, Sound Card
 
      ![06.jpg](./img/ubuntu-server/06.jpg)
@@ -104,12 +104,17 @@ A Boilerplate Kft. projektjének megfelelően a virtuális gép hardverét a kö
 3. **Hálózati Adapter Beállítása**
 
    - **Network connection**: Válasszuk a **Custom: Specific virtual network** opciót.
-   - **VMnet**: `VMnet8 (NAT)`
+   - **VMnet**: `VMnet1`
    - Ez biztosítja, hogy a virtuális gép a MikroTik router által forgalomirányított belső hálózaton keresztül kommunikáljon `(192.168.11.0/24)`, és `NAT`-on keresztül férjen hozzá az internethez.
 
      ![09.jpg](./img/ubuntu-server/09.jpg)
 
-   - Kattintsunk a `Close` gombra.
+   - Kattintsunk az `Advanced` gombra.
+   - Állítsuk be a MAC Címet: `00:00:00:00:11:11`
+
+     ![99.jpg](./img/ubuntu-server/99.jpg)
+
+   - Kattintsunk az `OK`, majd a `Close` gombra.
 
 4. **Beállítások Mentése**
    A konfiguráció befejezése után kattintsunk a `Finish` gombra a **"Ready to Create Virtual Machine"** ablakban.
@@ -424,7 +429,7 @@ $TimeoutInSeconds = 5
 
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'Admins')]
 $Admins = @(
-    @{ 
+    @{
         Username = "admin";
         Email    = "admin@boilerplate.lan";
         Password = "admin";
@@ -433,25 +438,25 @@ $Admins = @(
 
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', 'Users')]
 $Users = @(
-    @{ 
+    @{
         Full_Name = "Mező György";
         Username  = "mezo.gyorgy";
         Email     = "mezo.gyorgy@boilerplate.lan";
         Password  = "Password1!";
     }
-    @{ 
+    @{
         Full_Name = "Tóth Laci";
         Username  = "toth.laci";
         Email     = "toth.laci@boilerplate.lan";
         Password  = "Password1!";
     }
-    @{ 
+    @{
         Full_Name = "Gábor Roland";
         Username  = "gabi.roli";
         Email     = "gabi.roli@boilerplate.lan";
         Password  = "Password1!";
     }
-    @{ 
+    @{
         Full_Name = "Jungle Diff";
         Username  = "jungle.diff";
         Email     = "jungle.diff@boilerplate.lan";
@@ -463,7 +468,7 @@ $Users = @(
         Email     = "demeter.attila@boilerplate.lan";
         Password  = "Password1!";
     }
-    @{ 
+    @{
         Full_Name = "Benji Coleman";
         Username  = "benji.coleman";
         Email     = "benji.coleman@boilerplate.lan";
