@@ -42,7 +42,7 @@
 
 A szolgáltatások a [docker-compose.yml](../blob/main/scripts/server/docker-compose.yml) fájlban vannak összefoglalva.
 
-Docker Compose fájl [dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei.md).
+Docker Compose fájl [dokumentációja](Ubuntu-Szolgáltatások-Szkriptjei#1-docker-composeyml).
 
 | Név    | Image                                                                                                             | Konténer neve | Portok  | Környezeti változók                                  | Függőségek        |
 | ------ | ----------------------------------------------------------------------------------------------------------------- | ------------- | ------- | ---------------------------------------------------- | ----------------- |
@@ -73,7 +73,7 @@ Docker Compose fájl [dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei.md)
 
 A biztonsági mentés naponta, 00:00-kor hajtódik végre Systemd szolgáltatás és időzítő segítségével, a kihagyott futásokat pótólja.
 
-Biztonsági mentés [dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei.md)
+Biztonsági mentés [dokumentációja](Ubuntu-Szolgáltatások-Szkriptjei#17-enable-auto-backupps1)
 
 | Fájl                                                                                                  | Elérési útvonal                 | Leírás                                                       |
 | ----------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------ |
@@ -87,4 +87,4 @@ Biztonsági mentés [dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei.md)
 ## Szkriptek
 
 - [Szkriptek](../blob/main/scripts/server/gitea-scripts/)
-- [Szkriptek dokumentációja](./Ubuntu-Szolgáltatások-Szkriptjei)
+- [Szkriptek dokumentációja](Ubuntu-Szolgáltatások-Szkriptjei)
